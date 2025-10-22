@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail, Code2, Palette, Zap, Database, Globe, Terminal } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, Code2, Palette, Zap, Database, Globe, Terminal, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,61 +10,171 @@ import TypingEffect from "@/components/TypingEffect";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { CONTACT_EMAIL } from "@/config/site";
 
 export default function Home() {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{ success?: boolean; message?: string }>({});
   const { toast } = useToast();
 
   const projects = [
     {
       id: 1,
-      title: "AI-Powered Analytics Dashboard",
-      description: "Real-time data visualization with machine learning insights",
-      tech: ["React", "TypeScript", "TensorFlow"],
-      demo: "https://demo.example.com",
-      code: "https://github.com/example",
+      title: "Pulp - A code/text sharing platform",
+      description: "A streamlined platform for sharing, collaborating, and managing text or code effortlessly.",
+      tech: ["Next.js", "TypeScript", "Tailwind"],
+      demo: "https://pulpx.vercel.app/",
+      code: "https://github.com/sfitdevs/pulp",
+      image: "/images/projects/1.png",
     },
     {
       id: 2,
-      title: "Blockchain Voting System",
-      description: "Secure and transparent voting platform using smart contracts",
-      tech: ["Solidity", "Web3.js", "Next.js"],
-      demo: "https://demo.example.com",
-      code: "https://github.com/example",
+      title: "Polyzon - E-commerce Application",
+      description: "Smart contract deployed on polygon for secure and responsive blockchain based e-commerce platforms.",
+      tech: ["Solidity", "Polygon", "Web3.js"],
+      demo: "https://polyzon.vercel.app/",
+      code: "https://github.com/Viraj2722/Polyzon",
+      image: "/images/projects/2.png",
     },
     {
       id: 3,
-      title: "Real-time Collaboration Tool",
-      description: "Multi-user workspace with WebSocket synchronization",
-      tech: ["Node.js", "Socket.io", "MongoDB"],
-      demo: "https://demo.example.com",
-      code: "https://github.com/example",
+      title: "Portfolio Website",
+      description: "A portfolio website built using Next.js and TailwindCSS to showcase my projects and skills.",
+      tech: ["Next.js", "TailwindCSS", "Framer Motion"],
+      demo: "https://portfoliov-five.vercel.app/",
+      code: "https://github.com/Viraj2722/portfolio",
+      image: "/images/projects/3.png",
+    },
+    {
+      id: 4,
+      title: "Product Management Web app",
+      description: "Comprehensive product management app with full CRUD functionality for seamless data operations.",
+      tech: ["React", "Node.js", "MongoDB"],
+      demo: "https://productmanagement-ws21.onrender.com/",
+      code: "https://github.com/Viraj2722/product-management-webapp",
+      image: "/images/projects/4.png",
+    },
+    {
+      id: 5,
+      title: "Eduweb - E-learning Platform",
+      description: "Interactive educational platform with responsive design, engaging UI, and dynamic content for learning.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      demo: "https://viraj2722.github.io/eduweb/",
+      code: "https://github.com/Viraj2722/eduweb",
+      image: "/images/projects/5.png",
+    },
+    {
+      id: 6,
+      title: "Agency Website",
+      description: "Modern responsive website for digital agencies with services, portfolio, and testimonials sections.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      demo: "https://viraj2722.github.io/agency-website/",
+      code: "https://github.com/Viraj2722/agency-website",
+      image: "/images/projects/6.png",
+    },
+    {
+      id: 7,
+      title: "Grilli - A Restaurant website",
+      description: "Stylish restaurant website with elegant UI featuring menu, reservations, and customer reviews.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      demo: "https://viraj2722.github.io/grilli/",
+      code: "https://github.com/Viraj2722/grilli",
+      image: "/images/projects/7.png",
+    },
+    {
+      id: 8,
+      title: "IoT Weather Station Blog",
+      description: "Technical blog on building IoT weather station using Raspberry Pi with sensor integration guide.",
+      tech: ["Deno", "MDX", "IoT"],
+      demo: "https://viraj.deno.dev/",
+      code: "https://github.com/Viraj2722/Blog-MDX",
+      image: "/images/projects/8.png",
     },
   ];
 
   const skills = [
-    { name: "Frontend", icon: Code2, items: ["React", "TypeScript", "Tailwind"] },
-    { name: "Design", icon: Palette, items: ["Figma", "Framer", "UI/UX"] },
-    { name: "Performance", icon: Zap, items: ["Optimization", "WebGL", "Animation"] },
-    { name: "Backend", icon: Database, items: ["Node.js", "PostgreSQL", "Redis"] },
-    { name: "DevOps", icon: Globe, items: ["Docker", "AWS", "CI/CD"] },
-    { name: "Tools", icon: Terminal, items: ["Git", "VS Code", "Linux"] },
+    { 
+      name: "Languages", 
+      icon: Code2, 
+      items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "Solidity"] 
+    },
+    { 
+      name: "Frontend", 
+      icon: Palette, 
+      items: ["React.js", "Next.js", "HTML5", "CSS3", "TailwindCSS", "Bootstrap", "Framer Motion"] 
+    },
+    { 
+      name: "Backend", 
+      icon: Database, 
+      items: ["Node.js", "Express.js", "Django", "Flask", "MongoDB", "PostgreSQL", "MySQL"] 
+    },
+    { 
+      name: "DevOps & Tools", 
+      icon: Terminal, 
+      items: ["Git", "GitHub", "Docker", "AWS", "Linux", "VS Code", "Postman"] 
+    },
+    { 
+      name: "Blockchain", 
+      icon: Globe, 
+      items: ["Ethereum", "Polygon", "Solidity", "Web3.js", "Smart Contracts", "DApps"] 
+    },
+    { 
+      name: "Other Skills", 
+      icon: Zap, 
+      items: ["REST APIs", "GraphQL", "WebSockets", "CI/CD", "Agile", "Problem Solving"] 
+    },
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     console.log("📧 Contact form submitted:", formData);
     setIsSubmitting(true);
-    
-    setTimeout(() => {
-      setIsSubmitting(false);
-      toast({
-        title: "Message Sent!",
-        description: "Thanks for reaching out. I'll get back to you soon.",
+    setSubmitStatus({});
+
+    try {
+      const response = await fetch("https://formspree.io/f/xnnjpzaj", {
+        method: "POST",
+        body: JSON.stringify(formData),
+        headers: {
+          "Content-Type": "application/json",
+        },
       });
-      setFormData({ name: "", email: "", message: "" });
-    }, 1000);
+
+      if (response.ok) {
+        setSubmitStatus({
+          success: true,
+          message: "Message sent successfully! I'll get back to you soon.",
+        });
+        toast({
+          title: "Message Sent!",
+          description: "Thanks for reaching out. I'll get back to you soon.",
+        });
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setSubmitStatus({
+          success: false,
+          message: "Something went wrong. Please try again later.",
+        });
+        toast({
+          title: "Error",
+          description: "Failed to send message. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      setSubmitStatus({
+        success: false,
+        message: "Network error. Please check your connection and try again.",
+      });
+      toast({
+        title: "Network Error",
+        description: "Please check your connection and try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToSection = (id: string) => {
@@ -103,88 +213,255 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Hero3DScene />
+      <section className="relative min-h-screen flex items-center justify-center pt-32 md:pt-20 px-6 overflow-hidden">
+        {/* Enhanced animated background */}
+        <div className="absolute inset-0 overflow-hidden">
+          {/* Radial gradient background */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
+          
+          {/* Animated gradient orbs */}
+          <motion.div
+            animate={{
+              scale: [1, 1.2, 1],
+              rotate: [0, 90, 0],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-gradient-to-r from-primary/30 to-orange-500/30 rounded-full blur-[100px] opacity-50"
+          />
+          <motion.div
+            animate={{
+              scale: [1, 1.3, 1],
+              rotate: [0, -90, 0],
+            }}
+            transition={{
+              duration: 25,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="absolute bottom-1/3 right-1/3 w-[400px] h-[400px] bg-gradient-to-l from-orange-500/20 to-primary/20 rounded-full blur-[80px] opacity-60"
+          />
+
+          {/* Floating particles - concentrated on right */}
+          {[...Array(30)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute rounded-full bg-primary/30"
+              style={{
+                width: Math.random() * 4 + 1 + 'px',
+                height: Math.random() * 4 + 1 + 'px',
+                right: `${Math.random() * 50}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              animate={{
+                y: [0, -100, 0],
+                x: [0, Math.random() * 50 - 25, 0],
+                opacity: [0.2, 0.8, 0.2],
+                scale: [1, 1.5, 1],
+              }}
+              transition={{
+                duration: Math.random() * 5 + 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: Math.random() * 3,
+              }}
+            />
+          ))}
+
+          {/* Grid pattern overlay */}
+          <div 
+            className="absolute inset-0 opacity-[0.03]"
+            style={{
+              backgroundImage: `linear-gradient(to right, currentColor 1px, transparent 1px),
+                               linear-gradient(to bottom, currentColor 1px, transparent 1px)`,
+              backgroundSize: '50px 50px',
+            }}
+          />
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              Hi, I'm <span className="text-primary">Viraj Walavalkar</span>
-            </h1>
-          </motion.div>
+        <div className="max-w-7xl mx-auto w-full relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left side - Text content */}
+            <motion.div
+              initial={{ opacity: 0, x: -100 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="relative z-10 text-left mt-8 md:mt-0 order-1"
+            >
+              <motion.h1
+                initial={{ opacity: 0, scale: 0.8, x: 100 }}
+                animate={{ opacity: 1, scale: 1, x: 0 }}
+                transition={{ 
+                  duration: 0.8,
+                  delay: 0.2,
+                  ease: "easeOut"
+                }}
+                className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6"
+              >
+                Hi, I'm <span className="text-primary bg-clip-text bg-gradient-to-r from-primary to-orange-500">Viraj Walavalkar</span>
+              </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl md:text-2xl text-muted-foreground mb-12"
-          >
-            <TypingEffect text="Building smooth experiences with code & design" delay={500} />
-          </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.1, delay: 0.1 }}
+                className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-8 md:mb-12"
+              >
+                <TypingEffect text="Building smooth experiences with code & design" delay={100} />
+              </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="flex flex-wrap items-center justify-center gap-4"
-          >
-            <Button
-              size="lg"
-              onClick={() => scrollToSection("projects")}
-              data-testid="button-view-projects"
-              className="group"
-            >
-              View Projects
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => scrollToSection("contact")}
-              data-testid="button-contact"
-            >
-              Contact Me
-            </Button>
-          </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 1 }}
+                className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 md:gap-4"
+              >
+                <Button
+                  size="lg"
+                  onClick={() => scrollToSection("projects")}
+                  data-testid="button-view-projects"
+                  className="group relative overflow-hidden w-full sm:w-auto"
+                >
+                  <span className="relative z-10">View Projects</span>
+                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform relative z-10" />
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-orange-500 to-primary"
+                    initial={{ x: '-100%' }}
+                    whileHover={{ x: 0 }}
+                    transition={{ duration: 0.3 }}
+                  />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={() => window.open('https://docs.google.com/document/d/1V2cbl3fZxxijnrOiWFsGH1_dkbmNpnyXdUfaE9MlxGs/edit?tab=t.0', '_blank')}
+                  data-testid="button-resume"
+                  className="relative group overflow-hidden w-full sm:w-auto"
+                >
+                  <span className="relative z-10">View Resume</span>
+                  <motion.div
+                    className="absolute inset-0 bg-primary/10"
+                    initial={{ scale: 0 }}
+                    whileHover={{ scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                  />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={() => scrollToSection("contact")}
+                  data-testid="button-contact"
+                  className="relative group overflow-hidden w-full sm:w-auto"
+                >
+                  <span className="relative z-10">Contact Me</span>
+                  <motion.div
+                    className="absolute inset-0 bg-primary/10"
+                    initial={{ scale: 0 }}
+                    whileHover={{ scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                  />
+                </Button>
+              </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="flex items-center justify-center gap-4 mt-12"
-          >
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="link-github"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.2 }}
+                className="flex items-center gap-4 mt-8 md:mt-12"
+              >
+                <motion.a
+                  href="https://github.com/Viraj2722"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-github"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  whileHover={{ scale: 1.2, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <Github className="w-6 h-6" />
+                </motion.a>
+                <motion.a
+                  href="https://linkedin.com/in/viraj-walavalkar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-linkedin"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  whileHover={{ scale: 1.2, rotate: -5 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <Linkedin className="w-6 h-6" />
+                </motion.a>
+              </motion.div>
+            </motion.div>
+
+            {/* Right side - 3D Scene positioned lower */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, delay: 0.4 }}
+              className="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] lg:mt-16 order-2"
             >
-              <Github className="w-6 h-6" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="link-linkedin"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Linkedin className="w-6 h-6" />
-            </a>
-            <a
-              href="mailto:hello@viraj.dev"
-              data-testid="link-email"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Mail className="w-6 h-6" />
-            </a>
-          </motion.div>
+              {/* Enhanced glow effect */}
+              <motion.div 
+                animate={{
+                  scale: [1, 1.1, 1],
+                  opacity: [0.3, 0.5, 0.3],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute inset-0 bg-gradient-radial from-primary/30 via-orange-500/20 to-transparent blur-3xl"
+              />
+              
+              {/* Comet effect around 3D scene */}
+              <motion.div
+                animate={{
+                  rotate: 360,
+                }}
+                transition={{
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="absolute inset-0 opacity-20"
+              >
+                <div className="absolute top-0 left-1/2 w-1 h-20 bg-gradient-to-b from-primary to-transparent blur-sm" />
+                <div className="absolute bottom-0 right-1/2 w-1 h-20 bg-gradient-to-t from-orange-500 to-transparent blur-sm" />
+              </motion.div>
+
+              <div className="relative z-10 h-full flex items-center justify-center">
+                <Hero3DScene />
+              </div>
+
+              {/* Orbiting particles */}
+              {[...Array(3)].map((_, i) => (
+                <motion.div
+                  key={`orbit-${i}`}
+                  className="absolute w-3 h-3 bg-primary rounded-full"
+                  style={{
+                    top: '50%',
+                    left: '50%',
+                  }}
+                  animate={{
+                    rotate: 360,
+                    x: [0, 150 * Math.cos((i * 120 * Math.PI) / 180), 0],
+                    y: [0, 150 * Math.sin((i * 120 * Math.PI) / 180), 0],
+                  }}
+                  transition={{
+                    duration: 8,
+                    repeat: Infinity,
+                    ease: "linear",
+                    delay: i * 0.5,
+                  }}
+                />
+              ))}
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -251,18 +528,26 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-md" />
                   
                   <div className="relative flex-1">
-                    <div className="h-40 bg-gradient-to-br from-primary/20 to-primary/5 rounded-md mb-4 flex items-center justify-center">
-                      <Code2 className="w-12 h-12 text-primary/40" />
+                    <div className="h-40 bg-gradient-to-br from-primary/20 to-primary/5 rounded-md mb-4 flex items-center justify-center overflow-hidden">
+                      {project.image ? (
+                        <img 
+                          src={project.image} 
+                          alt={project.title}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <Code2 className="w-12 h-12 text-primary/40" />
+                      )}
                     </div>
 
                     <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                    <p className="text-muted-foreground mb-4">{project.description}</p>
+                    <p className="text-muted-foreground mb-4 text-sm">{project.description}</p>
 
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.tech.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1 text-sm bg-primary/10 text-primary rounded-full"
+                          className="px-3 py-1 text-xs bg-primary/10 text-primary rounded-full"
                         >
                           {tech}
                         </span>
@@ -275,6 +560,7 @@ export default function Home() {
                       size="sm"
                       variant="outline"
                       className="flex-1"
+                      onClick={() => window.open(project.demo, '_blank')}
                       data-testid={`button-demo-${project.id}`}
                     >
                       Live Demo
@@ -283,6 +569,7 @@ export default function Home() {
                       size="sm"
                       variant="ghost"
                       className="flex-1"
+                      onClick={() => window.open(project.code, '_blank')}
                       data-testid={`button-code-${project.id}`}
                     >
                       View Code
@@ -306,7 +593,7 @@ export default function Home() {
             Skills & Expertise
           </motion.h2>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {skills.map((skill, index) => (
               <motion.div
                 key={skill.name}
@@ -316,18 +603,18 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ scale: 1.05 }}
               >
-                <Card className="p-6 hover-elevate group" data-testid={`card-skill-${skill.name.toLowerCase()}`}>
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="p-3 bg-primary/10 rounded-md group-hover:bg-primary/20 transition-colors">
-                      <skill.icon className="w-6 h-6 text-primary" />
+                <Card className="p-8 hover-elevate group" data-testid={`card-skill-${skill.name.toLowerCase()}`}>
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="p-4 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
+                      <skill.icon className="w-8 h-8 text-primary" />
                     </div>
-                    <h3 className="text-xl font-semibold">{skill.name}</h3>
+                    <h3 className="text-2xl font-semibold">{skill.name}</h3>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {skill.items.map((item) => (
                       <span
                         key={item}
-                        className="text-sm text-muted-foreground"
+                        className="px-3 py-2 text-sm bg-muted text-muted-foreground rounded-md hover:bg-primary/10 hover:text-primary transition-colors cursor-default"
                       >
                         {item}
                       </span>
@@ -353,6 +640,20 @@ export default function Home() {
             </p>
 
             <Card className="p-8">
+              {submitStatus.message && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={`mb-6 p-4 rounded-lg ${
+                    submitStatus.success
+                      ? "bg-green-500/10 text-green-500 border border-green-500/20"
+                      : "bg-red-500/10 text-red-500 border border-red-500/20"
+                  }`}
+                >
+                  {submitStatus.message}
+                </motion.div>
+              )}
+
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium mb-2">
@@ -360,11 +661,13 @@ export default function Home() {
                   </label>
                   <Input
                     id="name"
+                    name="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name"
                     required
                     data-testid="input-name"
+                    className="transition-all focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -374,12 +677,30 @@ export default function Home() {
                   </label>
                   <Input
                     id="email"
+                    name="email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your.email@example.com"
                     required
                     data-testid="input-email"
+                    className="transition-all focus:ring-2 focus:ring-primary"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="subject" className="block text-sm font-medium mb-2">
+                    Subject
+                  </label>
+                  <Input
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    placeholder="How can I help you?"
+                    required
+                    data-testid="input-subject"
+                    className="transition-all focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -389,12 +710,14 @@ export default function Home() {
                   </label>
                   <Textarea
                     id="message"
+                    name="message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell me about your project..."
                     rows={5}
                     required
                     data-testid="input-message"
+                    className="transition-all focus:ring-2 focus:ring-primary resize-none"
                   />
                 </div>
 
@@ -405,11 +728,21 @@ export default function Home() {
                   <Button
                     type="submit"
                     size="lg"
-                    className="w-full"
+                    className="w-full group"
                     disabled={isSubmitting}
                     data-testid="button-submit"
                   >
-                    {isSubmitting ? "Sending..." : "Send Message"}
+                    {isSubmitting ? (
+                      <>
+                        <div className="h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin mr-2"></div>
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <Send className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </>
+                    )}
                   </Button>
                 </motion.div>
               </form>
@@ -421,8 +754,32 @@ export default function Home() {
       <footer className="py-12 px-6 border-t border-border">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-muted-foreground">
-            © 2025 Viraj Walavalkar. Crafted with <span className="text-primary">orange energy</span> ⚡
+            © {new Date().getFullYear()} Viraj Walavalkar. All rights reserved.
           </p>
+          <div className="flex items-center justify-center gap-6 mt-4">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
+          </div>
         </div>
       </footer>
     </div>

@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export default function CustomCursor() {
@@ -8,10 +8,6 @@ export default function CustomCursor() {
   
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
-  
-  const springConfig = { damping: 25, stiffness: 300 };
-  const cursorXSpring = useSpring(cursorX, springConfig);
-  const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -76,8 +72,8 @@ export default function CustomCursor() {
       <motion.div
         className="fixed top-0 left-0 w-6 h-6 pointer-events-none z-50 mix-blend-difference"
         style={{
-          x: cursorXSpring,
-          y: cursorYSpring,
+          x: cursorX,
+          y: cursorY,
           translateX: "-50%",
           translateY: "-50%",
         }}
@@ -95,8 +91,8 @@ export default function CustomCursor() {
       <motion.div
         className="fixed top-0 left-0 w-1.5 h-1.5 pointer-events-none z-50 bg-primary rounded-full"
         style={{
-          x: cursorXSpring,
-          y: cursorYSpring,
+          x: cursorX,
+          y: cursorY,
           translateX: "-50%",
           translateY: "-50%",
         }}
