@@ -1,5 +1,19 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail, Code2, Palette, Zap, Database, Globe, Terminal, Send } from "lucide-react";
+import {
+  ArrowRight,
+  Github,
+  Linkedin,
+  Mail,
+  Code2,
+  Palette,
+  Zap,
+  Database,
+  Globe,
+  Terminal,
+  Send,
+  Twitter,
+  Instagram,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -13,16 +27,25 @@ import { useToast } from "@/hooks/use-toast";
 import { CONTACT_EMAIL } from "@/config/site";
 
 export default function Home() {
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<{ success?: boolean; message?: string }>({});
+  const [submitStatus, setSubmitStatus] = useState<{
+    success?: boolean;
+    message?: string;
+  }>({});
   const { toast } = useToast();
 
   const projects = [
     {
       id: 1,
       title: "Pulp - A code/text sharing platform",
-      description: "A streamlined platform for sharing, collaborating, and managing text or code effortlessly.",
+      description:
+        "A streamlined platform for sharing, collaborating, and managing text or code effortlessly.",
       tech: ["Next.js", "TypeScript", "Tailwind"],
       demo: "https://pulpx.vercel.app/",
       code: "https://github.com/sfitdevs/pulp",
@@ -31,7 +54,8 @@ export default function Home() {
     {
       id: 2,
       title: "Polyzon - E-commerce Application",
-      description: "Smart contract deployed on polygon for secure and responsive blockchain based e-commerce platforms.",
+      description:
+        "Smart contract deployed on polygon for secure and responsive blockchain based e-commerce platforms.",
       tech: ["Solidity", "Polygon", "Web3.js"],
       demo: "https://polyzon.vercel.app/",
       code: "https://github.com/Viraj2722/Polyzon",
@@ -40,7 +64,8 @@ export default function Home() {
     {
       id: 3,
       title: "Portfolio Website",
-      description: "A portfolio website built using Next.js and TailwindCSS to showcase my projects and skills.",
+      description:
+        "A modern portfolio built with React.js ,TailwindCSS ,Framer and Three.js to highlight my work and skills.",
       tech: ["Next.js", "TailwindCSS", "Framer Motion"],
       demo: "https://portfoliov-five.vercel.app/",
       code: "https://github.com/Viraj2722/portfolio",
@@ -49,7 +74,8 @@ export default function Home() {
     {
       id: 4,
       title: "Product Management Web app",
-      description: "Comprehensive product management app with full CRUD functionality for seamless data operations.",
+      description:
+        "Comprehensive product management app with full CRUD functionality for seamless data operations.",
       tech: ["React", "Node.js", "MongoDB"],
       demo: "https://productmanagement-ws21.onrender.com/",
       code: "https://github.com/Viraj2722/product-management-webapp",
@@ -58,7 +84,8 @@ export default function Home() {
     {
       id: 5,
       title: "Eduweb - E-learning Platform",
-      description: "Interactive educational platform with responsive design, engaging UI, and dynamic content for learning.",
+      description:
+        "Interactive educational platform with responsive design, engaging UI, and dynamic content for learning.",
       tech: ["HTML", "CSS", "JavaScript"],
       demo: "https://viraj2722.github.io/eduweb/",
       code: "https://github.com/Viraj2722/eduweb",
@@ -67,7 +94,8 @@ export default function Home() {
     {
       id: 6,
       title: "Agency Website",
-      description: "Modern responsive website for digital agencies with services, portfolio, and testimonials sections.",
+      description:
+        "Modern responsive website for digital agencies with services, portfolio, and testimonials sections.",
       tech: ["HTML", "CSS", "JavaScript"],
       demo: "https://viraj2722.github.io/agency-website/",
       code: "https://github.com/Viraj2722/agency-website",
@@ -76,7 +104,8 @@ export default function Home() {
     {
       id: 7,
       title: "Grilli - A Restaurant website",
-      description: "Stylish restaurant website with elegant UI featuring menu, reservations, and customer reviews.",
+      description:
+        "Stylish restaurant website with elegant UI featuring menu, reservations, and customer reviews.",
       tech: ["HTML", "CSS", "JavaScript"],
       demo: "https://viraj2722.github.io/grilli/",
       code: "https://github.com/Viraj2722/grilli",
@@ -85,7 +114,8 @@ export default function Home() {
     {
       id: 8,
       title: "IoT Weather Station Blog",
-      description: "Technical blog on building IoT weather station using Raspberry Pi with sensor integration guide.",
+      description:
+        "Technical blog on building IoT weather station using Raspberry Pi with sensor integration guide.",
       tech: ["Deno", "MDX", "IoT"],
       demo: "https://viraj.deno.dev/",
       code: "https://github.com/Viraj2722/Blog-MDX",
@@ -94,35 +124,74 @@ export default function Home() {
   ];
 
   const skills = [
-    { 
-      name: "Languages", 
-      icon: Code2, 
-      items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "SQL", "Solidity"] 
+    {
+      name: "Languages",
+      icon: Code2,
+      items: [
+        "C",
+        "C++",
+        "Java",
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "Solidity",
+      ],
     },
-    { 
-      name: "Frontend", 
-      icon: Palette, 
-      items: ["React.js", "Next.js", "HTML5", "CSS3", "TailwindCSS", "Bootstrap", "Framer Motion"] 
+    {
+      name: "Frontend",
+      icon: Palette,
+      items: [
+        "React.js",
+        "Next.js",
+        "HTML5",
+        "CSS3",
+        "TailwindCSS",
+        "Bootstrap",
+        "Framer Motion",
+      ],
     },
-    { 
-      name: "Backend", 
-      icon: Database, 
-      items: ["Node.js", "Express.js", "Django", "Flask", "MongoDB", "PostgreSQL", "MySQL"] 
+    {
+      name: "Backend",
+      icon: Database,
+      items: [
+        "Node.js",
+        "Express.js",
+        "Django",
+        "Flask",
+        "MongoDB",
+        "PostgreSQL",
+        "MySQL",
+      ],
     },
-    { 
-      name: "DevOps & Tools", 
-      icon: Terminal, 
-      items: ["Git", "GitHub", "Docker", "AWS", "Linux", "VS Code", "Postman"] 
+    {
+      name: "DevOps & Tools",
+      icon: Terminal,
+      items: ["Git", "GitHub", "Docker", "AWS", "Linux", "VS Code", "Postman"],
     },
-    { 
-      name: "Blockchain", 
-      icon: Globe, 
-      items: ["Ethereum", "Polygon", "Solidity", "Web3.js", "Smart Contracts", "DApps"] 
+    {
+      name: "Blockchain",
+      icon: Globe,
+      items: [
+        "Ethereum",
+        "Polygon",
+        "Solidity",
+        "Web3.js",
+        "Smart Contracts",
+        "DApps",
+      ],
     },
-    { 
-      name: "Other Skills", 
-      icon: Zap, 
-      items: ["REST APIs", "GraphQL", "WebSockets", "CI/CD", "Agile", "Problem Solving"] 
+    {
+      name: "Other Skills",
+      icon: Zap,
+      items: [
+        "REST APIs",
+        "GraphQL",
+        "WebSockets",
+        "CI/CD",
+        "Agile",
+        "Problem Solving",
+      ],
     },
   ];
 
@@ -192,7 +261,7 @@ export default function Home() {
           >
             <span className="text-primary">V</span>iraj
           </motion.div>
-          
+
           <nav className="hidden md:flex items-center gap-8">
             {["About", "Projects", "Skills", "Contact"].map((item, i) => (
               <motion.button
@@ -218,7 +287,7 @@ export default function Home() {
         <div className="absolute inset-0 overflow-hidden">
           {/* Radial gradient background */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent" />
-          
+
           {/* Animated gradient orbs */}
           <motion.div
             animate={{
@@ -251,8 +320,8 @@ export default function Home() {
               key={i}
               className="absolute rounded-full bg-primary/30"
               style={{
-                width: Math.random() * 4 + 1 + 'px',
-                height: Math.random() * 4 + 1 + 'px',
+                width: Math.random() * 4 + 1 + "px",
+                height: Math.random() * 4 + 1 + "px",
                 right: `${Math.random() * 50}%`,
                 top: `${Math.random() * 100}%`,
               }}
@@ -272,12 +341,12 @@ export default function Home() {
           ))}
 
           {/* Grid pattern overlay */}
-          <div 
+          <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
               backgroundImage: `linear-gradient(to right, currentColor 1px, transparent 1px),
                                linear-gradient(to bottom, currentColor 1px, transparent 1px)`,
-              backgroundSize: '50px 50px',
+              backgroundSize: "50px 50px",
             }}
           />
         </div>
@@ -294,14 +363,17 @@ export default function Home() {
               <motion.h1
                 initial={{ opacity: 0, scale: 0.8, x: 100 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ 
+                transition={{
                   duration: 0.8,
                   delay: 0.2,
-                  ease: "easeOut"
+                  ease: "easeOut",
                 }}
                 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6"
               >
-                Hi, I'm <span className="text-primary bg-clip-text bg-gradient-to-r from-primary to-orange-500">Viraj Walavalkar</span>
+                Hi, I'm{" "}
+                <span className="text-primary bg-clip-text bg-gradient-to-r from-primary to-orange-500">
+                  Viraj Walavalkar
+                </span>
               </motion.h1>
 
               <motion.div
@@ -310,7 +382,10 @@ export default function Home() {
                 transition={{ duration: 0.1, delay: 0.1 }}
                 className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-8 md:mb-12"
               >
-                <TypingEffect text="Building smooth experiences with code & design" delay={100} />
+                <TypingEffect
+                  text="Building smooth experiences with code & design"
+                  delay={100}
+                />
               </motion.div>
 
               <motion.div
@@ -329,7 +404,7 @@ export default function Home() {
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform relative z-10" />
                   <motion.div
                     className="absolute inset-0 bg-gradient-to-r from-orange-500 to-primary"
-                    initial={{ x: '-100%' }}
+                    initial={{ x: "-100%" }}
                     whileHover={{ x: 0 }}
                     transition={{ duration: 0.3 }}
                   />
@@ -337,7 +412,12 @@ export default function Home() {
                 <Button
                   size="lg"
                   variant="outline"
-                  onClick={() => window.open('https://docs.google.com/document/d/1V2cbl3fZxxijnrOiWFsGH1_dkbmNpnyXdUfaE9MlxGs/edit?tab=t.0', '_blank')}
+                  onClick={() =>
+                    window.open(
+                      "https://docs.google.com/document/d/1V2cbl3fZxxijnrOiWFsGH1_dkbmNpnyXdUfaE9MlxGs/edit?tab=t.0",
+                      "_blank"
+                    )
+                  }
                   data-testid="button-resume"
                   className="relative group overflow-hidden w-full sm:w-auto"
                 >
@@ -394,6 +474,28 @@ export default function Home() {
                 >
                   <Linkedin className="w-6 h-6" />
                 </motion.a>
+                <motion.a
+                  href="http://x.com/WalavalkarViraj"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-twitter"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  whileHover={{ scale: 1.2, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <Twitter className="w-6 h-6" />
+                </motion.a>
+                <motion.a
+                  href="https://instagram.com/_viiiraj_"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="link-instagram"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  whileHover={{ scale: 1.2, rotate: -5 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <Instagram className="w-6 h-6" />
+                </motion.a>
               </motion.div>
             </motion.div>
 
@@ -405,7 +507,7 @@ export default function Home() {
               className="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] lg:mt-16 order-2"
             >
               {/* Enhanced glow effect */}
-              <motion.div 
+              <motion.div
                 animate={{
                   scale: [1, 1.1, 1],
                   opacity: [0.3, 0.5, 0.3],
@@ -417,7 +519,7 @@ export default function Home() {
                 }}
                 className="absolute inset-0 bg-gradient-radial from-primary/30 via-orange-500/20 to-transparent blur-3xl"
               />
-              
+
               {/* Comet effect around 3D scene */}
               <motion.div
                 animate={{
@@ -444,8 +546,8 @@ export default function Home() {
                   key={`orbit-${i}`}
                   className="absolute w-3 h-3 bg-primary rounded-full"
                   style={{
-                    top: '50%',
-                    left: '50%',
+                    top: "50%",
+                    left: "50%",
                   }}
                   animate={{
                     rotate: 360,
@@ -473,25 +575,35 @@ export default function Home() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center">About Me</h2>
-            
+            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center">
+              About Me
+            </h2>
+
             <Card className="p-8 md:p-12 relative overflow-hidden hover-elevate">
               <div className="absolute -top-20 -right-20 w-40 h-40 bg-primary/10 rounded-full blur-3xl" />
-              
+
               <div className="relative flex flex-col md:flex-row items-center gap-8">
                 <Avatar className="w-32 h-32 border-2 border-primary">
-                  <AvatarFallback className="text-3xl bg-primary/20">VW</AvatarFallback>
+                  <AvatarFallback className="text-3xl bg-primary/20">
+                    VW
+                  </AvatarFallback>
                 </Avatar>
 
                 <div className="flex-1 text-center md:text-left">
                   <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-                    I'm a full-stack developer passionate about creating beautiful, performant web experiences. 
-                    With expertise in React, TypeScript, and modern web technologies, I build applications that 
-                    users love to interact with.
+                    I’m a full-stack developer crafting immersive,
+                    high-performance web experiences that blend clean code with
+                    modern design. Skilled in <strong>Next.js</strong>,{" "}
+                    <strong>React</strong>, <strong>TypeScript</strong>, and
+                    cutting-edge web tech, I build scalable applications that
+                    feel fast, fluid, and intuitive.
                   </p>
                   <p className="text-lg text-muted-foreground leading-relaxed">
-                    When I'm not coding, you'll find me exploring new design trends, contributing to open source, 
-                    or experimenting with 3D graphics and animations.
+                    Beyond the code, I’m constantly exploring new design
+                    languages, contributing to open-source projects, and
+                    experimenting with <strong>3D visuals, motion,</strong> and{" "}
+                    <strong>AI-driven interfaces</strong> pushing what’s
+                    possible on the web.
                   </p>
                 </div>
               </div>
@@ -526,12 +638,12 @@ export default function Home() {
                   data-testid={`card-project-${project.id}`}
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-md" />
-                  
+
                   <div className="relative flex-1">
                     <div className="h-40 bg-gradient-to-br from-primary/20 to-primary/5 rounded-md mb-4 flex items-center justify-center overflow-hidden">
                       {project.image ? (
-                        <img 
-                          src={project.image} 
+                        <img
+                          src={project.image}
                           alt={project.title}
                           className="w-full h-full object-cover"
                         />
@@ -540,8 +652,12 @@ export default function Home() {
                       )}
                     </div>
 
-                    <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                    <p className="text-muted-foreground mb-4 text-sm">{project.description}</p>
+                    <h3 className="text-xl font-semibold mb-2">
+                      {project.title}
+                    </h3>
+                    <p className="text-muted-foreground mb-4 text-sm">
+                      {project.description}
+                    </p>
 
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.tech.map((tech) => (
@@ -560,7 +676,7 @@ export default function Home() {
                       size="sm"
                       variant="outline"
                       className="flex-1"
-                      onClick={() => window.open(project.demo, '_blank')}
+                      onClick={() => window.open(project.demo, "_blank")}
                       data-testid={`button-demo-${project.id}`}
                     >
                       Live Demo
@@ -569,7 +685,7 @@ export default function Home() {
                       size="sm"
                       variant="ghost"
                       className="flex-1"
-                      onClick={() => window.open(project.code, '_blank')}
+                      onClick={() => window.open(project.code, "_blank")}
                       data-testid={`button-code-${project.id}`}
                     >
                       View Code
@@ -603,7 +719,10 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ scale: 1.05 }}
               >
-                <Card className="p-8 hover-elevate group" data-testid={`card-skill-${skill.name.toLowerCase()}`}>
+                <Card
+                  className="p-8 hover-elevate group"
+                  data-testid={`card-skill-${skill.name.toLowerCase()}`}
+                >
                   <div className="flex items-center gap-4 mb-6">
                     <div className="p-4 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
                       <skill.icon className="w-8 h-8 text-primary" />
@@ -634,7 +753,9 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center">Get In Touch</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center">
+              Get In Touch
+            </h2>
             <p className="text-muted-foreground text-center mb-12">
               Have a project in mind? Let's create something amazing together.
             </p>
@@ -656,14 +777,19 @@ export default function Home() {
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Name
                   </label>
                   <Input
                     id="name"
                     name="name"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
                     placeholder="Your name"
                     required
                     data-testid="input-name"
@@ -672,7 +798,10 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Email
                   </label>
                   <Input
@@ -680,7 +809,9 @@ export default function Home() {
                     name="email"
                     type="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
                     placeholder="your.email@example.com"
                     required
                     data-testid="input-email"
@@ -689,14 +820,19 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="subject"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Subject
                   </label>
                   <Input
                     id="subject"
                     name="subject"
                     value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, subject: e.target.value })
+                    }
                     placeholder="How can I help you?"
                     required
                     data-testid="input-subject"
@@ -705,14 +841,19 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Message
                   </label>
                   <Textarea
                     id="message"
                     name="message"
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
                     placeholder="Tell me about your project..."
                     rows={5}
                     required
@@ -758,7 +899,7 @@ export default function Home() {
           </p>
           <div className="flex items-center justify-center gap-6 mt-4">
             <a
-              href="https://github.com"
+              href="https://github.com/Viraj2722"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
@@ -766,7 +907,7 @@ export default function Home() {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://linkedin.com/viraj-walavalkar"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
@@ -774,10 +915,22 @@ export default function Home() {
               <Linkedin className="w-5 h-5" />
             </a>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href="https://twitter.com/WalavalkarViraj"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
+              data-testid="link-twitter"
             >
-              <Mail className="w-5 h-5" />
+              <Twitter className="w-5 h-5" />
+            </a>
+            <a
+              href="https://instagram.com/_viiiraj_"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+              data-testid="link-instagram"
+            >
+              <Instagram className="w-5 h-5" />
             </a>
           </div>
         </div>

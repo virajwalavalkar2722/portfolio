@@ -4,12 +4,15 @@ import { useEffect, useState } from "react";
 export default function Hero3DScene() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [codeLines] = useState([
-    "const portfolio = () => {",
-    "  return <Experience>",
-    "    <Creativity />",
-    "    <Innovation />",
-    "  </Experience>",
-    "};",
+    "const Portfolio = () => {",
+    "  return (",
+    "    <Experience>",
+    '      <Creativity spark="high" />',
+    '      <Innovation drivenBy="curiosity" />',
+    '      <Code quality="clean" />',
+    '      <Vision scale="global" />',
+    "    </Experience>",
+    "  ) };",
   ]);
 
   useEffect(() => {
@@ -28,7 +31,8 @@ export default function Hero3DScene() {
       <motion.div
         className="absolute inset-0 opacity-30"
         style={{
-          background: "radial-gradient(circle at 50% 50%, rgba(255, 119, 0, 0.15), transparent 70%)",
+          background:
+            "radial-gradient(circle at 50% 50%, rgba(255, 119, 0, 0.15), transparent 70%)",
         }}
         animate={{
           scale: [1, 1.2, 1],
@@ -65,19 +69,23 @@ export default function Hero3DScene() {
       <motion.div
         className="relative z-10 w-full max-w-2xl mx-auto"
         style={{
-          transform: `perspective(1000px) rotateY(${mousePosition.x * 0.5}deg) rotateX(${-mousePosition.y * 0.5}deg)`,
+          transform: `perspective(1000px) rotateY(${
+            mousePosition.x * 0.5
+          }deg) rotateX(${-mousePosition.y * 0.5}deg)`,
         }}
         transition={{ type: "spring", stiffness: 100, damping: 20 }}
       >
         <div className="relative bg-card/40 backdrop-blur-xl border border-primary/20 rounded-md p-8 shadow-2xl">
           <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/0 via-primary/50 to-primary/0 rounded-md blur-sm opacity-30" />
-          
+
           <div className="relative space-y-2">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-3 h-3 rounded-full bg-red-500" />
               <div className="w-3 h-3 rounded-full bg-yellow-500" />
               <div className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="ml-2 text-muted-foreground text-sm font-mono">portfolio.tsx</span>
+              <span className="ml-2 text-muted-foreground text-sm font-mono">
+                portfolio.tsx
+              </span>
             </div>
 
             {codeLines.map((line, index) => (
