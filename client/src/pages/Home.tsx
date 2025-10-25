@@ -68,7 +68,7 @@ export default function Home() {
         "A modern portfolio built with React.js ,TailwindCSS ,Framer and Three.js to highlight my work and skills.",
       tech: ["Next.js", "TailwindCSS", "Framer Motion"],
       demo: "https://portfoliov-five.vercel.app/",
-      code: "https://github.com/Viraj2722/portfolio",
+      code: "https://github.com/Viraj2722/my-portfolio",
       image: "/images/projects/3.png",
     },
     {
@@ -132,10 +132,10 @@ export default function Home() {
         "C++",
         "Java",
         "Python",
+        "Go",
         "JavaScript",
         "TypeScript",
         "SQL",
-        "Solidity",
       ],
     },
     {
