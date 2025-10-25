@@ -27,7 +27,7 @@ export default function Hero3DScene() {
   }, []);
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
+    <div className="relative w-full min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-visible">
       <motion.div
         className="absolute inset-0 opacity-30"
         style={{
@@ -69,9 +69,8 @@ export default function Hero3DScene() {
       <motion.div
         className="relative z-10 w-full max-w-2xl mx-auto"
         style={{
-          transform: `perspective(1000px) rotateY(${
-            mousePosition.x * 0.5
-          }deg) rotateX(${-mousePosition.y * 0.5}deg)`,
+          transform: `perspective(1000px) rotateY(${mousePosition.x * 0.5}deg) rotateX(${-mousePosition.y * 0.5}deg)`,
+          transformOrigin: "center",
         }}
         transition={{ type: "spring", stiffness: 100, damping: 20 }}
       >

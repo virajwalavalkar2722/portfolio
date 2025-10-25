@@ -16,9 +16,7 @@ export default function CustomCursor() {
     
     checkMobile();
     window.addEventListener("resize", checkMobile);
-    
-    console.log("🎯 Custom cursor initialized");
-    
+        
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);

@@ -21,7 +21,7 @@ function Router() {
 
 function App() {
   useEffect(() => {
-    console.log("👋 Welcome to Viraj's Portfolio — crafted with orange energy ⚡");
+    console.log("hello");
   }, []);
 
   return (

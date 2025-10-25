@@ -251,7 +251,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <header className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-lg border-b border-border">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <motion.div
@@ -282,7 +282,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="relative min-h-screen flex items-center justify-center pt-32 md:pt-20 px-6 overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center pt-32 md:pt-20 px-6 overflow-visible">
         {/* Enhanced animated background */}
         <div className="absolute inset-0 overflow-hidden">
           {/* Radial gradient background */}
@@ -384,7 +384,7 @@ export default function Home() {
               >
                 <TypingEffect
                   text="Building smooth experiences with code & design"
-                  delay={100}
+                  delay={6}
                 />
               </motion.div>
 
@@ -504,7 +504,7 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.4 }}
-              className="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] lg:mt-16 order-2"
+              className="relative h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] mt-12 md:mt-0 lg:mt-16 order-2"
             >
               {/* Enhanced glow effect */}
               <motion.div
