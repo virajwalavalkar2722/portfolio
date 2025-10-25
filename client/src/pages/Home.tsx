@@ -907,7 +907,7 @@ export default function Home() {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="https://linkedin.com/viraj-walavalkar"
+              href="https://linkedin.com/in/viraj-walavalkar"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
