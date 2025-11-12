@@ -4,23 +4,29 @@ import { useEffect, useState } from "react";
 interface TypingEffectProps {
   text: string;
   delay?: number;
+  speed?: number;
   className?: string;
 }
 
-export default function TypingEffect({ text, delay = 0, className = "" }: TypingEffectProps) {
+export default function TypingEffect({
+  text,
+  delay = 0,
+  speed = 50,
+  className = "",
+}: TypingEffectProps) {
   const [displayedText, setDisplayedText] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
       if (currentIndex < text.length) {
-        setDisplayedText(prev => prev + text[currentIndex]);
-        setCurrentIndex(prev => prev + 1);
+        setDisplayedText((prev) => prev + text[currentIndex]);
+        setCurrentIndex((prev) => prev + 1);
       }
-    }, delay + currentIndex * 50);
+    }, delay + currentIndex * speed);
 
     return () => clearTimeout(timeout);
-  }, [currentIndex, text, delay]);
+  }, [currentIndex, text, delay, speed]);
 
   return (
     <span className={className}>

@@ -159,6 +159,7 @@ export default function Home() {
       category: "web",
     },
     {
+      id: 10,
       title: "Eduweb - E-learning Platform",
       description:
         "Interactive educational platform with responsive design, engaging UI, and dynamic content for learning.",
@@ -195,6 +196,24 @@ export default function Home() {
       demo: "",
       code: "https://github.com/Viraj2722/skyscan",
       image: "",
+      category: "android",
+    },
+    {
+      id: 13,
+      title: "Solfit - Blockchain-Powered Fitness Accountability Platform",
+      description:
+        "A Solana-based fitness challenge app where users join step-count challenges with on-chain reward distribution using smart contracts. Ensures transparency and fairness through cryptographic validation and decentralized management.",
+      tech: [
+        "React Native",
+        "Rust",
+        "Anchor",
+        "Solana",
+        "Google Fit API",
+        "Health Connect",
+      ],
+      demo: "",
+      code: "https://github.com/xydv/solfit",
+      image: "/images/projects/12.png",
       category: "android",
     },
   ];
@@ -471,6 +490,7 @@ export default function Home() {
                 <TypingEffect
                   text="Building smooth experiences with code & design"
                   delay={6}
+                  speed={8}
                 />
               </motion.div>
 
