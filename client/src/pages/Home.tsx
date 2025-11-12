@@ -26,6 +26,8 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { CONTACT_EMAIL } from "@/config/site";
 
+type ProjectCategory = "web" | "android" | "blogs";
+
 export default function Home() {
   const [formData, setFormData] = useState({
     name: "",
@@ -38,71 +40,104 @@ export default function Home() {
     success?: boolean;
     message?: string;
   }>({});
+  const [activeCategory, setActiveCategory] =
+    useState<ProjectCategory>("web");
   const { toast } = useToast();
 
   const projects = [
     {
       id: 1,
-      title: "Pulp - A code/text sharing platform",
+      title: "Aeromen Clothing - E-commerce Platform",
       description:
-        "A streamlined platform for sharing, collaborating, and managing text or code effortlessly.",
-      tech: ["Next.js", "TypeScript", "Tailwind"],
-      demo: "https://pulpx.vercel.app/",
-      code: "https://github.com/sfitdevs/pulp",
-      image: "/images/projects/1.png",
+        "An e-commerce website with an admin portal, optimized backend, AWS integration, and secure product/order management.",
+      tech: [
+        "Next.js",
+        "Node.js",
+        "AWS S3",
+        "DynamoDB",
+        "CDN",
+        "Tailwind CSS",
+        "Freelance",
+      ],
+      demo: "https://www.aeromenclothing.com/",
+      code: "https://github.com/Viraj2722/aeromen-website",
+      image: "/images/projects/10.png",
+      category: "web",
     },
     {
       id: 2,
-      title: "Polyzon - E-commerce Application",
+      title: "Pulp - A code/text sharing platform",
       description:
-        "Smart contract deployed on polygon for secure and responsive blockchain based e-commerce platforms.",
-      tech: ["Solidity", "Polygon", "Web3.js"],
-      demo: "https://polyzon.vercel.app/",
-      code: "https://github.com/Viraj2722/Polyzon",
-      image: "/images/projects/2.png",
+        "A streamlined platform for sharing, collaborating, and managing text or code effortlessly.",
+      tech: ["Next.js", "TypeScript", "Tailwind CSS","Drizzle ORM"],
+      demo: "https://pulpx.vercel.app/",
+      code: "https://github.com/Viraj2722/pulp",
+      image: "/images/projects/1.png",
+      category: "web",
     },
     {
       id: 3,
+      title: "ERP System - Modular Business Management",
+      description:
+        "A Java-based ERP system for inventory, sales, and user role management with role-based access control and MVC architecture.",
+      tech: ["Java", "JSP", "Servlets", "MySQL", "JDBC", "HTML/CSS"],
+      demo: "",
+      code: "https://github.com/Viraj2722/erp-system",
+      image: "/images/projects/9.png",
+      category: "web",
+    },
+    {
+      id: 4,
+      title: "EVAL-EZ - Assignment Management Platform",
+      description:
+        "A role-based web app for teachers and students to manage, submit, and grade assignments securely.",
+      tech: [
+        "Next.js",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "NextAuth",
+        "Tailwind CSS",
+      ],
+      demo: "https://evalez.netlify.app/",
+      code: "https://github.com/Viraj2722/eval-ease",
+      image: "/images/projects/11.png",
+      category: "web",
+    },
+    {
+      id: 5,
+      title: "Polyzon - E-commerce Application",
+      description:
+        "Smart contract deployed on polygon for secure and responsive blockchain based e-commerce platforms.",
+      tech: ["Next.js", "Polygon", "Web3.js"],
+      demo: "https://polyzon.vercel.app/",
+      code: "https://github.com/Viraj2722/Polyzon",
+      image: "/images/projects/2.png",
+      category: "web",
+    },
+    {
+      id: 6,
       title: "Portfolio Website",
       description:
-        "A modern portfolio built with React.js ,TailwindCSS ,Framer and Three.js to highlight my work and skills.",
+        "A modern portfolio built with React.js ,TailwindCSS ,Framer motion to highlight my work and skills.",
       tech: ["Next.js", "TailwindCSS", "Framer Motion"],
       demo: "https://portfoliov-five.vercel.app/",
       code: "https://github.com/Viraj2722/my-portfolio",
       image: "/images/projects/3.png",
-    },
-    {
-      id: 4,
-      title: "Product Management Web app",
-      description:
-        "Comprehensive product management app with full CRUD functionality for seamless data operations.",
-      tech: ["React", "Node.js", "MongoDB"],
-      demo: "https://productmanagement-ws21.onrender.com/",
-      code: "https://github.com/Viraj2722/product-management-webapp",
-      image: "/images/projects/4.png",
-    },
-    {
-      id: 5,
-      title: "Eduweb - E-learning Platform",
-      description:
-        "Interactive educational platform with responsive design, engaging UI, and dynamic content for learning.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      demo: "https://viraj2722.github.io/eduweb/",
-      code: "https://github.com/Viraj2722/eduweb",
-      image: "/images/projects/5.png",
-    },
-    {
-      id: 6,
-      title: "Agency Website",
-      description:
-        "Modern responsive website for digital agencies with services, portfolio, and testimonials sections.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      demo: "https://viraj2722.github.io/agency-website/",
-      code: "https://github.com/Viraj2722/agency-website",
-      image: "/images/projects/6.png",
+      category: "web",
     },
     {
       id: 7,
+      title: "Product Management Web app",
+      description:
+        "Comprehensive product management app with full CRUD functionality for seamless data operations.",
+      tech: ["React", "Node.js", "MongoDB", "Express.js"],
+      demo: "https://productmanagement-ws21.onrender.com/",
+      code: "https://github.com/Viraj2722/product-management-webapp",
+      image: "/images/projects/4.png",
+      category: "web",
+    },
+    {
+      id: 8,
       title: "Grilli - A Restaurant website",
       description:
         "Stylish restaurant website with elegant UI featuring menu, reservations, and customer reviews.",
@@ -110,9 +145,31 @@ export default function Home() {
       demo: "https://viraj2722.github.io/grilli/",
       code: "https://github.com/Viraj2722/grilli",
       image: "/images/projects/7.png",
+      category: "web",
     },
     {
-      id: 8,
+      id: 9,
+      title: "Adex - Agency Website",
+      description:
+        "Modern responsive website for digital agencies with services, portfolio, and testimonials sections.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      demo: "https://viraj2722.github.io/agency-website/",
+      code: "https://github.com/Viraj2722/agency-website",
+      image: "/images/projects/6.png",
+      category: "web",
+    },
+    {
+      title: "Eduweb - E-learning Platform",
+      description:
+        "Interactive educational platform with responsive design, engaging UI, and dynamic content for learning.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      demo: "https://viraj2722.github.io/eduweb/",
+      code: "https://github.com/Viraj2722/eduweb",
+      image: "/images/projects/5.png",
+      category: "web",
+    },
+    {
+      id: 11,
       title: "IoT Weather Station Blog",
       description:
         "Technical blog on building IoT weather station using Raspberry Pi with sensor integration guide.",
@@ -120,8 +177,37 @@ export default function Home() {
       demo: "https://viraj.deno.dev/",
       code: "https://github.com/Viraj2722/Blog-MDX",
       image: "/images/projects/8.png",
+      category: "blogs",
+    },
+    {
+      id: 12,
+      title: "SkyScan - AI Billboard Detection App",
+      description:
+        "A Flutter-based mobile app using AI/ML for detecting and reporting billboards with real-time gamification and leaderboards.",
+      tech: [
+        "Flutter",
+        "Dart",
+        "FastAPI",
+        "Next.js",
+        "Supabase",
+        "Tailwind CSS",
+      ],
+      demo: "",
+      code: "https://github.com/Viraj2722/skyscan",
+      image: "",
+      category: "android",
     },
   ];
+
+  const projectTabs: { id: ProjectCategory; label: string }[] = [
+    { id: "web", label: "Web" },
+    { id: "android", label: "Android" },
+    { id: "blogs", label: "Blogs" },
+  ];
+
+  const filteredProjects = projects.filter(
+    (project) => project.category === activeCategory
+  );
 
   const skills = [
     {
@@ -623,77 +709,117 @@ export default function Home() {
             Featured Projects
           </motion.h2>
 
+          <div className="flex justify-center mb-12">
+            <div className="inline-flex bg-muted rounded-full p-1">
+              {projectTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveCategory(tab.id)}
+                  className={`px-6 py-2 text-sm font-medium rounded-full transition-all ${activeCategory === tab.id
+                    ? "bg-background text-foreground shadow"
+                    : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  data-testid={`tab-${tab.id}`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project, index) => (
+            {filteredProjects.length > 0 ? (
+              filteredProjects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ y: -8 }}
+                >
+                  <Card
+                    className="p-6 h-full flex flex-col hover-elevate group"
+                    data-testid={`card-project-${project.id}`}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-md" />
+
+                    <div className="relative flex-1">
+                      <div className="h-40 bg-gradient-to-br from-primary/20 to-primary/5 rounded-md mb-4 flex items-center justify-center overflow-hidden">
+                        {project.image ? (
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <Code2 className="w-12 h-12 text-primary/40" />
+                        )}
+                      </div>
+
+                      <h3 className="text-xl font-semibold mb-2">
+                        {project.title}
+                      </h3>
+                      <p className="text-muted-foreground mb-4 text-sm">
+                        {project.description}
+                      </p>
+
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {project.tech.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-3 py-1 text-xs bg-primary/10 text-primary rounded-full"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3 mt-auto">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="flex-1"
+                        onClick={() => window.open(project.demo, "_blank")}
+                        data-testid={`button-demo-${project.id}`}
+                      >
+                        Live Demo
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="flex-1"
+                        onClick={() => window.open(project.code, "_blank")}
+                        data-testid={`button-code-${project.id}`}
+                      >
+                        View Code
+                      </Button>
+                    </div>
+                  </Card>
+                </motion.div>
+              ))
+            ) : (
               <motion.div
-                key={project.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -8 }}
+                transition={{ duration: 0.2 }}
               >
                 <Card
-                  className="p-6 h-full flex flex-col hover-elevate group"
-                  data-testid={`card-project-${project.id}`}
+                  className="p-10 text-center flex flex-col items-center justify-center gap-4"
+                  data-testid="card-project-empty"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-md" />
-
-                  <div className="relative flex-1">
-                    <div className="h-40 bg-gradient-to-br from-primary/20 to-primary/5 rounded-md mb-4 flex items-center justify-center overflow-hidden">
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <Code2 className="w-12 h-12 text-primary/40" />
-                      )}
-                    </div>
-
-                    <h3 className="text-xl font-semibold mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-4 text-sm">
-                      {project.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tech.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-3 py-1 text-xs bg-primary/10 text-primary rounded-full"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex gap-3 mt-auto">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="flex-1"
-                      onClick={() => window.open(project.demo, "_blank")}
-                      data-testid={`button-demo-${project.id}`}
-                    >
-                      Live Demo
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="flex-1"
-                      onClick={() => window.open(project.code, "_blank")}
-                      data-testid={`button-code-${project.id}`}
-                    >
-                      View Code
-                    </Button>
-                  </div>
+                  <h3 className="text-2xl font-semibold">
+                    Projects coming soon
+                  </h3>
+                  <p className="text-muted-foreground max-w-sm">
+                    I&apos;m currently working on exciting {activeCategory} ideas.
+                    Check back shortly to explore them.
+                  </p>
                 </Card>
               </motion.div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -765,11 +891,10 @@ export default function Home() {
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className={`mb-6 p-4 rounded-lg ${
-                    submitStatus.success
-                      ? "bg-green-500/10 text-green-500 border border-green-500/20"
-                      : "bg-red-500/10 text-red-500 border border-red-500/20"
-                  }`}
+                  className={`mb-6 p-4 rounded-lg ${submitStatus.success
+                    ? "bg-green-500/10 text-green-500 border border-green-500/20"
+                    : "bg-red-500/10 text-red-500 border border-red-500/20"
+                    }`}
                 >
                   {submitStatus.message}
                 </motion.div>
