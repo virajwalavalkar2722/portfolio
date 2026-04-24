@@ -1,8 +1,12 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export default function Hero3DScene() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isMounted, setIsMounted] = useState(false);
+  const [viewport, setViewport] = useState({ width: 0, height: 0 });
   const [codeLines] = useState([
     "const Portfolio = () => {",
     "  return (",
@@ -16,6 +20,14 @@ export default function Hero3DScene() {
   ]);
 
   useEffect(() => {
+    setIsMounted(true);
+
+    const updateViewport = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+    };
+
+    updateViewport();
+
     const handleMouseMove = (e: MouseEvent) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 20;
       const y = (e.clientY / window.innerHeight - 0.5) * 20;
@@ -23,8 +35,16 @@ export default function Hero3DScene() {
     };
 
     window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("resize", updateViewport);
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", updateViewport);
+    };
   }, []);
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <div className="relative w-full min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-visible">
@@ -49,13 +69,13 @@ export default function Hero3DScene() {
           key={i}
           className="absolute w-1 h-1 bg-primary rounded-full"
           initial={{
-            x: Math.random() * window.innerWidth,
-            y: Math.random() * window.innerHeight,
+            x: Math.random() * viewport.width,
+            y: Math.random() * viewport.height,
             opacity: 0,
           }}
           animate={{
-            y: [null, Math.random() * window.innerHeight],
-            x: [null, Math.random() * window.innerWidth],
+            y: [null, Math.random() * viewport.height],
+            x: [null, Math.random() * viewport.width],
             opacity: [0, 0.8, 0],
           }}
           transition={{

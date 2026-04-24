@@ -1,25 +1,15 @@
-import { Switch, Route } from "wouter";
-import { queryClient } from "./lib/queryClient";
+"use client";
+
+import { useEffect, type ReactNode } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import CustomCursor from "@/components/CustomCursor";
 import ScrollProgress from "@/components/ScrollProgress";
-import Home from "@/pages/Home";
-import NotFound from "@/pages/not-found";
-import { useEffect } from "react";
+import { queryClient } from "@/lib/queryClient";
 
-function Router() {
-  return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
-function App() {
+export default function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     console.log("hello");
   }, []);
@@ -31,11 +21,9 @@ function App() {
           <CustomCursor />
           <ScrollProgress />
           <Toaster />
-          <Router />
+          {children}
         </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );
 }
-
-export default App;

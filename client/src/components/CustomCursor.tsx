@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, useMotionValue } from "framer-motion";
 import { useEffect, useState } from "react";
 
