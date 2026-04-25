@@ -8,7 +8,6 @@ import {
   Mail,
   Code2,
   Palette,
-  Zap,
   Database,
   Globe,
   Terminal,
@@ -27,6 +26,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { CONTACT_EMAIL } from "@/config/site";
+import { resumeData } from "@/data/resume";
 
 type ProjectCategory = "web" | "android" | "blogs";
 
@@ -51,6 +51,40 @@ export default function Home() {
   const projects = [
     {
       id: 1,
+      title: "NYAYMITRA - AI Legal Aid Platform",
+      description:
+        "AI-powered multilingual legal aid platform supporting Hindi, Marathi, and Hinglish with real-time legal category classification and emergency helpline matching.",
+      tech: [
+        "React.js",
+        "Python Flask",
+        "Gemini 2.5 Flash API",
+        "Firebase",
+        "Google Maps API",
+      ],
+      demo: "",
+      code: "https://github.com/Viraj2722/NyayMitra",
+      image: "/images/projects/13.webp",
+      category: "web",
+    },
+    {
+      id: 15,
+      title: "AegisAPI - AI Security for APIs",
+      description:
+        "AI-powered platform that discovers stale or undocumented APIs, detects anomalies in API behavior, and prioritizes risks using automated security analysis.",
+      tech: [
+        "Python",
+        "Machine Learning",
+        "Isolation Forest",
+        "API Security",
+        "Graph Analysis",
+      ],
+      demo: "",
+      code: "https://github.com/Viraj2722/Aegis-API",
+      image: "/images/projects/14.jpg",
+      category: "web",
+    },
+    {
+      id: 2,
       title: "Aeromen Clothing - E-commerce Platform",
       description:
         "An e-commerce website with an admin portal, optimized backend, AWS integration, and secure product/order management.",
@@ -69,7 +103,7 @@ export default function Home() {
       category: "web",
     },
     {
-      id: 2,
+      id: 3,
       title: "Pulp - A code/text sharing platform",
       description:
         "A streamlined platform for sharing, collaborating, and managing text or code effortlessly.",
@@ -80,7 +114,7 @@ export default function Home() {
       category: "web",
     },
     {
-      id: 3,
+      id: 4,
       title: "ERP System - Modular Business Management",
       description:
         "A Java-based ERP system for inventory, sales, and user role management with role-based access control and MVC architecture.",
@@ -91,7 +125,7 @@ export default function Home() {
       category: "web",
     },
     {
-      id: 4,
+      id: 5,
       title: "EVAL-EZ - Assignment Management Platform",
       description:
         "A role-based web app for teachers and students to manage, submit, and grade assignments securely.",
@@ -108,84 +142,7 @@ export default function Home() {
       category: "web",
     },
     {
-      id: 5,
-      title: "Polyzon - E-commerce Application",
-      description:
-        "Smart contract deployed on polygon for secure and responsive blockchain based e-commerce platforms.",
-      tech: ["Next.js", "Polygon", "Web3.js"],
-      demo: "https://polyzon.vercel.app/",
-      code: "https://github.com/Viraj2722/Polyzon",
-      image: "/images/projects/2.png",
-      category: "web",
-    },
-    {
       id: 6,
-      title: "Portfolio Website",
-      description:
-        "A modern portfolio built with React.js ,TailwindCSS ,Framer motion to highlight my work and skills.",
-      tech: ["Next.js", "TailwindCSS", "Framer Motion"],
-      demo: "https://portfoliov-five.vercel.app/",
-      code: "https://github.com/Viraj2722/my-portfolio",
-      image: "/images/projects/3.png",
-      category: "web",
-    },
-    {
-      id: 7,
-      title: "Product Management Web app",
-      description:
-        "Comprehensive product management app with full CRUD functionality for seamless data operations.",
-      tech: ["React", "Node.js", "MongoDB", "Express.js"],
-      demo: "https://productmanagement-ws21.onrender.com/",
-      code: "https://github.com/Viraj2722/product-management-webapp",
-      image: "/images/projects/4.png",
-      category: "web",
-    },
-    {
-      id: 8,
-      title: "Grilli - A Restaurant website",
-      description:
-        "Stylish restaurant website with elegant UI featuring menu, reservations, and customer reviews.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      demo: "https://viraj2722.github.io/grilli/",
-      code: "https://github.com/Viraj2722/grilli",
-      image: "/images/projects/7.png",
-      category: "web",
-    },
-    {
-      id: 9,
-      title: "Adex - Agency Website",
-      description:
-        "Modern responsive website for digital agencies with services, portfolio, and testimonials sections.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      demo: "https://viraj2722.github.io/agency-website/",
-      code: "https://github.com/Viraj2722/agency-website",
-      image: "/images/projects/6.png",
-      category: "web",
-    },
-    {
-      id: 10,
-      title: "Eduweb - E-learning Platform",
-      description:
-        "Interactive educational platform with responsive design, engaging UI, and dynamic content for learning.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      demo: "https://viraj2722.github.io/eduweb/",
-      code: "https://github.com/Viraj2722/eduweb",
-      image: "/images/projects/5.png",
-      category: "web",
-    },
-    {
-      id: 11,
-      title: "IoT Weather Station Blog",
-      description:
-        "Technical blog on building IoT weather station using Raspberry Pi with sensor integration guide.",
-      tech: ["Deno", "MDX", "IoT"],
-      demo: "https://viraj.deno.dev/",
-      code: "https://github.com/Viraj2722/Blog-MDX",
-      image: "/images/projects/8.png",
-      category: "blogs",
-    },
-    {
-      id: 12,
       title: "SkyScan - AI Billboard Detection App",
       description:
         "A Flutter-based mobile app using AI/ML for detecting and reporting billboards with real-time gamification and leaderboards.",
@@ -203,7 +160,84 @@ export default function Home() {
       category: "android",
     },
     {
+      id: 7,
+      title: "Polyzon - E-commerce Application",
+      description:
+        "Smart contract deployed on polygon for secure and responsive blockchain based e-commerce platforms.",
+      tech: ["Next.js", "Polygon", "Web3.js"],
+      demo: "https://polyzon.vercel.app/",
+      code: "https://github.com/Viraj2722/Polyzon",
+      image: "/images/projects/2.png",
+      category: "web",
+    },
+    {
+      id: 8,
+      title: "Product Management Web app",
+      description:
+        "Comprehensive product management app with full CRUD functionality for seamless data operations.",
+      tech: ["React", "Node.js", "MongoDB", "Express.js"],
+      demo: "https://productmanagement-ws21.onrender.com/",
+      code: "https://github.com/Viraj2722/product-management-webapp",
+      image: "/images/projects/4.png",
+      category: "web",
+    },
+    {
+      id: 9,
+      title: "Portfolio Website",
+      description:
+        "A modern portfolio built with React.js, Tailwind CSS, and Framer Motion to highlight my work and skills.",
+      tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
+      demo: "https://portfoliov-five.vercel.app/",
+      code: "https://github.com/Viraj2722/my-portfolio",
+      image: "/images/projects/3.png",
+      category: "web",
+    },
+    {
+      id: 10,
+      title: "Grilli - A Restaurant website",
+      description:
+        "Stylish restaurant website with elegant UI featuring menu, reservations, and customer reviews.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      demo: "https://viraj2722.github.io/grilli/",
+      code: "https://github.com/Viraj2722/grilli",
+      image: "/images/projects/7.png",
+      category: "web",
+    },
+    {
+      id: 11,
+      title: "Adex - Agency Website",
+      description:
+        "Modern responsive website for digital agencies with services, portfolio, and testimonials sections.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      demo: "https://viraj2722.github.io/agency-website/",
+      code: "https://github.com/Viraj2722/agency-website",
+      image: "/images/projects/6.png",
+      category: "web",
+    },
+    {
+      id: 12,
+      title: "Eduweb - E-learning Platform",
+      description:
+        "Interactive educational platform with responsive design, engaging UI, and dynamic content for learning.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      demo: "https://viraj2722.github.io/eduweb/",
+      code: "https://github.com/Viraj2722/eduweb",
+      image: "/images/projects/5.png",
+      category: "web",
+    },
+    {
       id: 13,
+      title: "IoT Weather Station Blog",
+      description:
+        "Technical blog on building IoT weather station using Raspberry Pi with sensor integration guide.",
+      tech: ["Deno", "MDX", "IoT"],
+      demo: "https://viraj.deno.dev/",
+      code: "https://github.com/Viraj2722/Blog-MDX",
+      image: "/images/projects/8.png",
+      category: "blogs",
+    },
+    {
+      id: 14,
       title: "Solfit - Blockchain-Powered Fitness Accountability Platform",
       description:
         "A Solana-based fitness challenge app where users join step-count challenges with on-chain reward distribution using smart contracts. Ensures transparency and fairness through cryptographic validation and decentralized management.",
@@ -236,71 +270,27 @@ export default function Home() {
     {
       name: "Languages",
       icon: Code2,
-      items: [
-        "C",
-        "C++",
-        "Java",
-        "Python",
-        "Go",
-        "JavaScript",
-        "TypeScript",
-        "SQL",
-      ],
+      items: resumeData.skills.languages,
     },
     {
-      name: "Frontend",
+      name: "Frameworks",
       icon: Palette,
-      items: [
-        "React.js",
-        "Next.js",
-        "HTML5",
-        "CSS3",
-        "TailwindCSS",
-        "Bootstrap",
-        "Framer Motion",
-      ],
+      items: resumeData.skills.frameworks,
     },
     {
-      name: "Backend",
+      name: "Databases",
       icon: Database,
-      items: [
-        "Node.js",
-        "Express.js",
-        "Django",
-        "Flask",
-        "MongoDB",
-        "PostgreSQL",
-        "MySQL",
-      ],
+      items: resumeData.skills.databases,
     },
     {
-      name: "DevOps & Tools",
+      name: "Tools & Cloud",
       icon: Terminal,
-      items: ["Git", "GitHub", "Docker", "AWS", "Linux", "VS Code", "Postman"],
+      items: resumeData.skills.tools,
     },
     {
-      name: "Blockchain",
+      name: "Blockchain & APIs",
       icon: Globe,
-      items: [
-        "Ethereum",
-        "Polygon",
-        "Solidity",
-        "Web3.js",
-        "Smart Contracts",
-        "DApps",
-      ],
-    },
-    {
-      name: "Other Skills",
-      icon: Zap,
-      items: [
-        "REST APIs",
-        "GraphQL",
-        "WebSockets",
-        "CI/CD",
-        "Agile",
-        "Problem Solving",
-      ],
+      items: resumeData.skills.blockchainApis,
     },
   ];
 
@@ -404,7 +394,8 @@ export default function Home() {
             <nav className="hidden md:flex items-center gap-1">
               {[
                 { label: "Work", id: "projects" },
-                { label: "About", id: "about" },
+                { label: "Experience", id: "experience" },
+                { label: "Skills", id: "skills" },
                 { label: "Contact", id: "contact" },
               ].map((item, i) => (
                 <motion.button
@@ -887,6 +878,62 @@ export default function Home() {
                 </Card>
               </motion.div>
             )}
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" className="py-32 px-6">
+        <div className="max-w-4xl mx-auto">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold mb-16 text-center"
+          >
+            Experience
+          </motion.h2>
+
+          <div className="space-y-6">
+            {resumeData.experience.map((exp, index) => (
+              <motion.div
+                key={exp.company}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="p-8 hover-elevate">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="flex-1">
+                      <h3 className="text-2xl font-semibold mb-1">{exp.position}</h3>
+                      <p className="text-primary font-medium">{exp.company}</p>
+                      <p className="text-sm text-muted-foreground">{exp.location}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm font-medium">{exp.period}</p>
+                      {exp.link && (
+                        <a
+                          href={exp.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary hover:underline text-xs"
+                        >
+                          View Certificate →
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <ul className="space-y-2">
+                    {exp.description.map((desc) => (
+                      <li key={desc} className="text-muted-foreground flex items-start gap-3">
+                        <span className="text-primary mt-1.5">•</span>
+                        <span>{desc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
