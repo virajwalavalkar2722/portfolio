@@ -70,7 +70,7 @@ export default function CustomCursor() {
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 w-6 h-6 pointer-events-none z-50 mix-blend-difference"
+        className="fixed top-0 left-0 w-5 h-5 pointer-events-none z-[70] mix-blend-difference"
         style={{
           x: cursorX,
           y: cursorY,
@@ -81,15 +81,15 @@ export default function CustomCursor() {
         <motion.div
           className="w-full h-full rounded-full border-2 border-primary"
           animate={{
-            scale: isHovering ? 1.5 : 1,
-            backgroundColor: isHovering ? "rgba(255, 119, 0, 0.2)" : "transparent",
+            scale: isHovering ? 0.84 : 1,
+            backgroundColor: isHovering ? "rgba(255, 119, 0, 0.14)" : "transparent",
           }}
           transition={{ duration: 0.2 }}
         />
       </motion.div>
 
       <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 pointer-events-none z-50 bg-primary rounded-full"
+        className="fixed top-0 left-0 w-1.5 h-1.5 pointer-events-none z-[70] bg-primary rounded-full"
         style={{
           x: cursorX,
           y: cursorY,

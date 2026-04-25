@@ -23,14 +23,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import Hero3DScene from "@/components/Hero3DScene";
 import TypingEffect from "@/components/TypingEffect";
-import ThemeToggle from "@/components/ThemeToggle";
-import { useState } from "react";
+import { useTheme } from "@/components/ThemeProvider";
+import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { CONTACT_EMAIL } from "@/config/site";
 
 type ProjectCategory = "web" | "android" | "blogs";
 
 export default function Home() {
+  const { theme, toggleTheme } = useTheme();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -44,6 +45,7 @@ export default function Home() {
   }>({});
   const [activeCategory, setActiveCategory] =
     useState<ProjectCategory>("web");
+  const [isNavCompact, setIsNavCompact] = useState(false);
   const { toast } = useToast();
 
   const projects = [
@@ -357,36 +359,79 @@ export default function Home() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      setIsNavCompact(currentScrollY > 12);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <header className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-xl font-bold"
-          >
-            <span className="text-primary">V</span>iraj
-          </motion.div>
+      <header className="fixed inset-x-0 top-4 z-50 px-4">
+        <motion.div
+          initial={{ opacity: 1, y: 0, scale: 1 }}
+          animate={{
+            y: 0,
+            scale: 1,
+            maxWidth: isNavCompact ? 1024 : 1800,
+            borderRadius: isNavCompact ? 999 : 18,
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 180,
+            damping: 26,
+            mass: 0.8,
+          }}
+          className={`relative mx-auto flex w-full items-center justify-between border border-border/70 bg-background/85 px-5 py-3 shadow-[0_16px_48px_-30px_rgba(0,0,0,0.35)] backdrop-blur-xl ${isNavCompact ? "rounded-full" : "rounded-2xl"}`}
+        >
+            <motion.button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="text-base font-semibold tracking-tight"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              Viraj
+            </motion.button>
 
-          <nav className="hidden md:flex items-center gap-8">
-            {["About", "Projects", "Skills", "Contact"].map((item, i) => (
-              <motion.button
-                key={item}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                onClick={() => scrollToSection(item.toLowerCase())}
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                data-testid={`link-${item.toLowerCase()}`}
-              >
-                {item}
-              </motion.button>
-            ))}
-          </nav>
+            <nav className="hidden md:flex items-center gap-1">
+              {[
+                { label: "Work", id: "projects" },
+                { label: "About", id: "about" },
+                { label: "Contact", id: "contact" },
+              ].map((item, i) => (
+                <motion.button
+                  key={item.id}
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.12 + i * 0.08 }}
+                  onClick={() => scrollToSection(item.id)}
+                  className="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-all hover:bg-foreground/5 hover:text-foreground"
+                  data-testid={`link-${item.id}`}
+                >
+                  {item.label}
+                </motion.button>
+              ))}
+            </nav>
 
-          <ThemeToggle />
-        </div>
+            <motion.button
+              onClick={toggleTheme}
+              data-testid="button-theme-toggle"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 rounded-full border border-border/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="h-2 w-2 rounded-full bg-muted-foreground/60" />
+              {theme === "dark" ? "Dark" : "Light"}
+            </motion.button>
+        </motion.div>
       </header>
 
       <section className="relative min-h-screen flex items-center justify-center pt-32 md:pt-20 px-6 overflow-visible">
