@@ -1,1 +1,0 @@
-export const CONTACT_EMAIL = "virajwalavalkar90982@gmail.com";

@@ -1,0 +1,312 @@
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import ProjectPageClient from "@/components/v2/ProjectPageClient";
+
+// All projects data — single source of truth
+export const PROJECTS_DATA = [
+  {
+    id: "nyaymitra",
+    number: "01",
+    title: "NyayMitra",
+    subtitle: "AI Legal Aid Platform",
+    year: "2025",
+    category: "Web App · AI / ML",
+    link: "https://github.com/Viraj2722/NyayMitra",
+    liveLink: "https://nyay-mitraa.vercel.app",
+    heroImage: "/images/projects/13.webp",
+    images: ["/images/projects/13.webp"],
+    tech: ["Next.js", "Python Flask", "Gemini 2.5 Flash API", "Firebase", "Google Maps API"],
+    overview:
+      "NyayMitra is an AI powered multilingual legal aid platform built to bridge the gap between citizens and legal resources in India. It supports Hindi, Marathi and Hinglish with real time legal category classification and plain language rights guidance.",
+    impact: [
+      "Supports 36 NALSA registered legal aid centers across India with Google Maps based matching",
+      "Real time urgency detection routes critical cases to emergency helplines automatically",
+      "Multilingual NLP classifies legal queries in Hindi, Marathi and Hinglish without manual tagging",
+      "Category aware filtering surfaces the most relevant aid center for each query type",
+    ],
+    role: "Full Stack Developer",
+    duration: "3 months",
+    team: "Solo project",
+    challenge:
+      "Most legal aid platforms are English only and require users to already know legal terminology. NyayMitra removes both barriers by combining AI translation with plain language summaries of their rights.",
+  },
+  {
+    id: "aeromen",
+    number: "02",
+    title: "Aeromen Clothing",
+    subtitle: "Full Stack E-commerce Platform",
+    year: "2025",
+    category: "Web App · Freelance",
+    link: "https://github.com/Viraj2722/aeromen-website",
+    liveLink: "https://www.aeromenclothing.com/",
+    heroImage: "/images/projects/10.png",
+    images: ["/images/projects/10.png"],
+    tech: ["Next.js", "Node.js", "AWS S3", "DynamoDB", "CDN", "Tailwind CSS"],
+    overview:
+      "A production grade e-commerce website and admin portal built for Aeromen Clothing LLP. The platform handles product listings, order management, media uploads via AWS S3 and CDN accelerated delivery for fast page loads.",
+    impact: [
+      "Live at aeromenclothing.com serving real customers",
+      "AWS S3 and DynamoDB backend scales without manual intervention",
+      "CDN delivery reduces image load time by over 60 percent versus origin serving",
+      "Admin portal allows nontechnical staff to manage inventory and orders without code changes",
+    ],
+    role: "Full Stack Software Developer (Freelance)",
+    duration: "June 2025 to August 2025",
+    team: "Solo freelance engagement",
+    challenge:
+      "The client needed a low overhead system that a small team could operate without technical knowledge. The admin panel was designed around this constraint with guided workflows for every operation.",
+  },
+  {
+    id: "pulp",
+    number: "03",
+    title: "PULP",
+    subtitle: "Secure Code and Text Sharing",
+    year: "2023",
+    category: "Web App · Open Source",
+    link: "https://github.com/Viraj2722/pulp",
+    liveLink: "https://pulpx.vercel.app/",
+    heroImage: "/images/projects/1.png",
+    images: ["/images/projects/1.png"],
+    tech: ["Next.js", "Golang", "Redis", "Node.js", "Tailwind CSS"],
+    overview:
+      "PULP is a secure platform for sharing text and code snippets using password encryption and one-time access keys. It includes a published VS Code extension on the Microsoft Marketplace and a CLI tool for terminal based sharing.",
+    impact: [
+      "VS Code extension published on Microsoft Marketplace used by developers daily",
+      "Redis caching reduces database reads by 80 percent for frequently accessed snippets",
+      "Won 1st place at SFIT Semester 4 Software Engineering Project Competition",
+      "CLI tool enables sharing without leaving the terminal",
+    ],
+    role: "Full Stack Developer",
+    duration: "2 months",
+    team: "Solo project",
+    challenge:
+      "Designing a sharing system that is genuinely private required rethinking the typical pastebin model. Access keys are derived from content hashes and never stored in plain text.",
+  },
+  {
+    id: "aegisapi",
+    number: "04",
+    title: "AegisAPI",
+    subtitle: "AI API Security Platform",
+    year: "2025",
+    category: "Web App · AI / ML",
+    link: "https://github.com/Viraj2722/Aegis-API",
+    liveLink: "",
+    heroImage: "/images/projects/14.jpg",
+    images: ["/images/projects/14.jpg"],
+    tech: ["Python", "Machine Learning", "Isolation Forest", "Graph Analysis"],
+    overview:
+      "AegisAPI is an AI driven platform that discovers stale or undocumented APIs in a codebase, detects anomalies in API behavior patterns using Isolation Forest, and surfaces prioritized risks through interactive graph visualization.",
+    impact: [
+      "Isolation Forest model detects behavioral anomalies with minimal false positives",
+      "Graph visualization reveals hidden API dependencies across microservices",
+      "Automated scanning reduces manual security audit time significantly",
+      "Risk scoring helps teams prioritize remediation by business impact",
+    ],
+    role: "ML and Backend Developer",
+    duration: "2 months",
+    team: "Team project",
+    challenge:
+      "API behavior is highly contextual making rule based anomaly detection unreliable. Using Isolation Forest allowed the system to learn normal patterns per endpoint rather than applying blanket thresholds.",
+  },
+  {
+    id: "erp",
+    number: "05",
+    title: "ERP System",
+    subtitle: "Enterprise Management Platform",
+    year: "2024",
+    category: "Web App",
+    link: "https://github.com/Viraj2722/erp-system",
+    liveLink: "",
+    heroImage: "/images/projects/9.png",
+    images: ["/images/projects/9.png"],
+    tech: ["Java", "JSP", "Servlets", "MySQL"],
+    overview:
+      "A modular ERP system built during my internship at SDAC Infotech using Java Servlets and JSP. It covers inventory management, sales tracking, employee records and automated analytics dashboards with role based access control.",
+    impact: [
+      "MVC architecture separates business logic cleanly from the presentation layer",
+      "Optimized SQL queries reduced report generation time for large datasets",
+      "Automated reporting system replaced manual spreadsheet based analytics",
+      "Role based dashboards ensure each department sees only relevant data",
+    ],
+    role: "Full Stack Development Intern",
+    duration: "August 2024 to January 2025 at SDAC Infotech",
+    team: "Internship project",
+    challenge:
+      "Working within the constraints of Java Servlet architecture without modern frameworks required deep understanding of the MVC pattern and careful management of session state and database connections.",
+  },
+  {
+    id: "evalez",
+    number: "06",
+    title: "EVAL-EZ",
+    subtitle: "Assignment Management Platform",
+    year: "2025",
+    category: "Web App",
+    link: "https://github.com/Viraj2722/eval-ease",
+    liveLink: "https://evalez.netlify.app/",
+    heroImage: "/images/projects/11.png",
+    images: ["/images/projects/11.png"],
+    tech: ["Next.js", "Drizzle ORM", "PostgreSQL", "NextAuth", "Tailwind CSS"],
+    overview:
+      "EVAL-EZ is a role based assignment management platform for educational institutions. Teachers publish assignments with rubrics, students submit work, and grading with feedback happens in one unified workflow.",
+    impact: [
+      "Role based access ensures teachers and students see only what is relevant to them",
+      "NextAuth integration provides secure single sign on with institution accounts",
+      "Drizzle ORM with PostgreSQL provides type safe database queries across the stack",
+      "Automated submission tracking eliminates manual grade book management",
+    ],
+    role: "Full Stack Developer",
+    duration: "6 weeks",
+    team: "Solo project",
+    challenge:
+      "Building a grading system that is both flexible for teachers and intuitive for students required extensive user journey mapping before writing a single line of code.",
+  },
+  {
+    id: "eduweb",
+    number: "07",
+    title: "EduWeb",
+    subtitle: "Education Platform Website",
+    year: "2023",
+    category: "Web App",
+    link: "https://github.com/Viraj2722/eduweb",
+    liveLink: "https://viraj2722.github.io/eduweb/",
+    heroImage: "/images/projects/5.png",
+    images: ["/images/projects/5.png"],
+    tech: ["HTML", "CSS", "JavaScript"],
+    overview:
+      "EduWeb is a fully responsive education platform landing page showcasing courses, instructors and enrollment flows. Built with clean semantic HTML and handcrafted CSS, it demonstrates strong frontend fundamentals and a clear understanding of UI layout for educational products.",
+    impact: [
+      "Fully responsive layout works across mobile, tablet and desktop without any framework",
+      "Semantic HTML structure improves accessibility and SEO out of the box",
+      "Smooth scroll navigation and interactive course cards built with vanilla JavaScript",
+      "Published live on GitHub Pages with zero build tooling required",
+    ],
+    role: "Frontend Developer",
+    duration: "2 weeks",
+    team: "Solo project",
+    challenge:
+      "Designing a polished multi section page without any CSS framework forced a deep understanding of flexbox, grid, and responsive design principles from first principles.",
+  },
+  {
+    id: "grilli",
+    number: "08",
+    title: "Grilli",
+    subtitle: "Restaurant Landing Page",
+    year: "2024",
+    category: "Web App",
+    link: "https://github.com/Viraj2722/grilli",
+    liveLink: "https://viraj2722.github.io/grilli/",
+    heroImage: "/images/projects/7.png",
+    images: ["/images/projects/7.png"],
+    tech: ["HTML", "CSS", "JavaScript"],
+    overview:
+      "Grilli is a stylish restaurant website showcasing modern web design with a focus on typography, layout, and smooth user experience. It features menu sections, a reservation flow, customer testimonials and an elegant hero presentation.",
+    impact: [
+      "Demonstrates strong HTML and CSS fundamentals with a polished production quality design",
+      "Smooth hover animations and scroll interactions create a premium feel without any framework overhead",
+      "Mobile responsive layout works cleanly across all screen sizes",
+      "Published live as a GitHub Pages site",
+    ],
+    role: "Frontend Developer",
+    duration: "2 weeks",
+    team: "Solo project",
+    challenge:
+      "Creating a visually premium experience using only vanilla HTML, CSS and JavaScript meant every animation and layout trick had to be handcrafted rather than pulled from a component library.",
+  },
+  {
+    id: "polyzon",
+    number: "09",
+    title: "Polyzon",
+    subtitle: "Blockchain E-commerce",
+    year: "2024",
+    category: "Web App · Blockchain",
+    link: "https://github.com/Viraj2722/Polyzon",
+    liveLink: "https://polyzon.vercel.app/",
+    heroImage: "/images/projects/2.png",
+    images: ["/images/projects/2.png"],
+    tech: ["Next.js", "Polygon", "Web3.js"],
+    overview:
+      "Polyzon is a decentralized e-commerce platform built on Polygon. Smart contracts handle product listings, purchases and fund escrow removing the need for a centralized payment processor.",
+    impact: [
+      "Smart contract escrow ensures buyer protection without a centralized intermediary",
+      "Polygon network keeps gas fees below a cent per transaction",
+      "Sellers receive funds automatically on delivery confirmation",
+      "Transparent transaction history builds trust without a ratings system",
+    ],
+    role: "Blockchain and Frontend Developer",
+    duration: "4 weeks",
+    team: "Team project",
+    challenge:
+      "Making blockchain UX accessible to users unfamiliar with wallets required abstracting the signing flow behind familiar checkout UI patterns.",
+  },
+  {
+    id: "skyscan",
+    number: "10",
+    title: "SkyScan",
+    subtitle: "Mobile Billboard Detection App",
+    year: "2025",
+    category: "Mobile",
+    link: "https://github.com/Viraj2722/skyscan",
+    liveLink: "",
+    heroImage: "/images/projects/14.jpg",
+    images: ["/images/projects/14.jpg"],
+    tech: ["Flutter", "Dart", "FastAPI", "Next.js", "Supabase", "Tailwind CSS"],
+    overview:
+      "SkyScan is a cross platform mobile application using computer vision to detect and classify outdoor billboards from photos. Users earn points for verified submissions creating a gamified civic dataset.",
+    impact: [
+      "AI model detects billboard boundaries in real time from the phone camera feed",
+      "Gamification and real time leaderboards drive continued user contributions",
+      "Next.js admin dashboard allows the moderation team to review and approve reports",
+      "Supabase backend synchronizes leaderboard state across all devices in real time",
+    ],
+    role: "Full Stack Developer",
+    duration: "3 months",
+    team: "Team project",
+    challenge:
+      "Keeping the mobile experience fast while running ML inference required offloading heavy computation to FastAPI microservices and caching intermediate results at the edge.",
+  },
+  {
+    id: "solfit",
+    number: "11",
+    title: "SolFit",
+    subtitle: "Blockchain Fitness App",
+    year: "2024",
+    category: "Mobile · Blockchain",
+    link: "https://github.com/xydv/solfit",
+    liveLink: "",
+    heroImage: "/images/projects/4.png",
+    images: ["/images/projects/4.png"],
+    tech: ["React Native", "Rust", "Anchor", "Solana", "Google Fit API", "Health Connect"],
+    overview:
+      "SolFit is a Solana based fitness challenge platform where users commit SOL tokens to step count challenges. Smart contracts validate step data via Google Fit API and distribute rewards automatically to challenge winners.",
+    impact: [
+      "On chain reward distribution eliminates trust issues in fitness challenges",
+      "Cryptographic validation of step counts prevents gaming the system",
+      "Google Fit and Health Connect integration works across Android devices",
+      "Anchor framework provides type safe Solana program interactions",
+    ],
+    role: "Mobile and Smart Contract Developer",
+    duration: "6 weeks",
+    team: "Team project",
+    challenge:
+      "Connecting real world health sensor data to an on chain smart contract required building a trusted oracle layer that cryptographically signs step counts before submitting them to the Solana program.",
+  },
+];
+
+export async function generateStaticParams() {
+  return PROJECTS_DATA.map((p) => ({ id: p.id }));
+}
+
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const project = PROJECTS_DATA.find((p) => p.id === params.id);
+  if (!project) return { title: "Project Not Found" };
+  return {
+    title: `${project.title} — Viraj Walavalkar`,
+    description: project.overview,
+  };
+}
+
+export default function ProjectPage({ params }: { params: { id: string } }) {
+  const project = PROJECTS_DATA.find((p) => p.id === params.id);
+  if (!project) notFound();
+  return <ProjectPageClient project={project} />;
+}

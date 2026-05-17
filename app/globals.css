@@ -2,6 +2,137 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Hide default scrollbar */
+::-webkit-scrollbar {
+  display: none;
+}
+html {
+  scrollbar-width: none;
+}
+
+/* Tech stack marquee animations */
+@keyframes tech-marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes tech-marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+.tech-marquee-left {
+  animation: tech-marquee-left 30s linear infinite;
+}
+.tech-marquee-right {
+  animation: tech-marquee-right 35s linear infinite;
+}
+.tech-marquee-left:hover,
+.tech-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   DARK PORTFOLIO V2 — DESIGN SYSTEM
+   ============================================ */
+
+:root {
+  --bg: 0 0% 4%;
+  --surface: 0 0% 8%;
+  --text: 0 0% 96%;
+  --muted: 0 0% 53%;
+  --stroke: 0 0% 12%;
+  --accent-start: #89AACC;
+  --accent-end: #4E85BF;
+}
+
+/* Force all v2 pages to be dark */
+.portfolio-v2 {
+  background: hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* Accent gradient */
+.accent-gradient {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gradient border ring utility */
+.gradient-border-ring {
+  position: relative;
+}
+.gradient-border-ring::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.gradient-border-ring:hover::before {
+  opacity: 1;
+}
+
+/* Scroll indicator animation */
+@keyframes v2-scroll-down {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+.animate-v2-scroll-down {
+  animation: v2-scroll-down 1.5s ease-in-out infinite;
+}
+
+/* Role word fade-in */
+@keyframes v2-role-fade {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-v2-role {
+  animation: v2-role-fade 0.4s ease-out forwards;
+}
+
+/* Gradient border shift */
+@keyframes v2-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Portfolio V2 loading spinner */
+@keyframes v2-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   OLD PORTFOLIO STYLES (hero-heading etc.)
+   ============================================ */
+
+/* Hero gradient heading from v1 */
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 /* LIGHT MODE */
 :root {
   --button-outline: rgba(0,0,0, .10);
@@ -241,17 +372,6 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    cursor: none;
-  }
-
-  a, button {
-    cursor: none;
-  }
-
-  @media (max-width: 768px) {
-    body {
-      cursor: auto;
-    }
   }
 }
 

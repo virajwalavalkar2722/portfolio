@@ -1,0 +1,482 @@
+"use client";
+
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import Link from "next/link";
+
+type Category = "All" | "Web App" | "Mobile" | "AI / ML" | "Blockchain";
+
+const PROJECTS = [
+  {
+    id: "nyaymitra",
+    number: "01",
+    title: "NyayMitra",
+    subtitle: "AI Legal Aid Platform",
+    tech: ["Next.js", "Python Flask", "Gemini 2.5", "Firebase", "Google Maps API"],
+    image: "/images/projects/13.webp",
+    link: "https://nyay-mitraa.vercel.app",
+    categories: ["Web App", "AI / ML"] as Category[],
+    span: 7,
+    year: "2025",
+  },
+  {
+    id: "aeromen",
+    number: "02",
+    title: "Aeromen Clothing",
+    subtitle: "Live E-commerce Platform",
+    tech: ["Next.js", "Node.js", "AWS S3", "DynamoDB", "CDN"],
+    image: "/images/projects/10.png",
+    link: "https://www.aeromenclothing.com/",
+    categories: ["Web App"] as Category[],
+    span: 5,
+    year: "2025",
+  },
+  {
+    id: "pulp",
+    number: "03",
+    title: "PULP",
+    subtitle: "Code and Text Sharing",
+    tech: ["Next.js", "Golang", "Redis", "TypeScript"],
+    image: "/images/projects/1.png",
+    link: "https://pulpx.vercel.app/",
+    categories: ["Web App"] as Category[],
+    span: 5,
+    year: "2023",
+  },
+  {
+    id: "aegisapi",
+    number: "04",
+    title: "AegisAPI",
+    subtitle: "AI API Security Platform",
+    tech: ["Python", "Machine Learning", "Isolation Forest", "Graph Analysis"],
+    image: "/images/projects/14.jpg",
+    link: "https://github.com/Viraj2722/Aegis-API",
+    categories: ["Web App", "AI / ML"] as Category[],
+    span: 7,
+    year: "2025",
+  },
+  {
+    id: "erp",
+    number: "05",
+    title: "ERP System",
+    subtitle: "Enterprise Management Platform",
+    tech: ["Java", "JSP", "Servlets", "MySQL"],
+    image: "/images/projects/9.png",
+    link: "https://github.com/Viraj2722/erp-system",
+    categories: ["Web App"] as Category[],
+    span: 5,
+    year: "2024",
+  },
+  {
+    id: "evalez",
+    number: "06",
+    title: "EVAL-EZ",
+    subtitle: "Education Assignment Platform",
+    tech: ["Next.js", "Drizzle ORM", "PostgreSQL", "NextAuth"],
+    image: "/images/projects/11.png",
+    link: "https://evalez.netlify.app/",
+    categories: ["Web App"] as Category[],
+    span: 7,
+    year: "2025",
+  },
+  {
+    id: "eduweb",
+    number: "07",
+    title: "EduWeb",
+    subtitle: "Education Platform Website",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "/images/projects/5.png",
+    link: "https://github.com/Viraj2722/eduweb",
+    categories: ["Web App"] as Category[],
+    span: 5,
+    year: "2023",
+  },
+  {
+    id: "grilli",
+    number: "08",
+    title: "Grilli",
+    subtitle: "Restaurant Landing Page",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "/images/projects/7.png",
+    link: "https://viraj2722.github.io/grilli/",
+    categories: ["Web App"] as Category[],
+    span: 7,
+    year: "2024",
+  },
+  {
+    id: "polyzon",
+    number: "09",
+    title: "Polyzon",
+    subtitle: "Blockchain E-commerce",
+    tech: ["Next.js", "Polygon", "Web3.js"],
+    image: "/images/projects/2.png",
+    link: "https://polyzon.vercel.app/",
+    categories: ["Web App", "Blockchain"] as Category[],
+    span: 5,
+    year: "2024",
+  },
+  {
+    id: "skyscan",
+    number: "10",
+    title: "SkyScan",
+    subtitle: "Mobile Billboard Detection App",
+    tech: ["Flutter", "FastAPI", "Next.js", "Supabase"],
+    image: null,
+    link: "https://github.com/Viraj2722/skyscan",
+    categories: ["Mobile"] as Category[],
+    span: 7,
+    year: "2025",
+    gradientBg: "linear-gradient(135deg, #0f1923 0%, #1a2a3a 40%, #0d1b2a 100%)",
+  },
+  {
+    id: "solfit",
+    number: "11",
+    title: "SolFit",
+    subtitle: "Blockchain Fitness App",
+    tech: ["React Native", "Rust", "Anchor", "Solana"],
+    image: "/images/projects/4.png",
+    link: "https://github.com/xydv/solfit",
+    categories: ["Mobile", "Blockchain"] as Category[],
+    span: 5,
+    year: "2024",
+  },
+];
+
+const CATEGORIES: Category[] = ["All", "Web App", "Mobile", "AI / ML", "Blockchain"];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, delay: i * 0.06, ease: [0.25, 0.1, 0.25, 1] },
+  }),
+};
+
+export default function WorksSection() {
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<Category>("All");
+
+  const filtered =
+    activeCategory === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.categories.includes(activeCategory));
+
+  return (
+    <section id="works" className="py-16 md:py-24" style={{ background: "hsl(0 0% 4%)" }}>
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 1 }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6"
+        >
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-8 h-px" style={{ background: "hsl(0 0% 14%)" }} />
+              <span
+                className="text-xs uppercase tracking-[0.3em]"
+                style={{ color: "hsl(0 0% 50%)", fontFamily: "'Inter', sans-serif" }}
+              >
+                Selected Work
+              </span>
+            </div>
+            <h2
+              className="text-4xl md:text-5xl lg:text-6xl leading-tight"
+              style={{ fontFamily: "'Instrument Serif', serif", color: "hsl(0 0% 96%)" }}
+            >
+              Featured{" "}
+              <em style={{ fontFamily: "'Instrument Serif', serif", fontStyle: "italic" }}>
+                projects
+              </em>
+            </h2>
+            <p
+              className="mt-3 text-sm"
+              style={{ color: "hsl(0 0% 50%)", fontFamily: "'Inter', sans-serif" }}
+            >
+              {filtered.length} project{filtered.length !== 1 ? "s" : ""} — web, mobile, AI and blockchain.
+            </p>
+          </div>
+
+          <a
+            href="https://github.com/Viraj2722"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative group gradient-border-ring rounded-full hidden md:inline-flex"
+          >
+            <span
+              className="relative rounded-full text-sm px-6 py-2.5 inline-flex items-center gap-2"
+              style={{
+                border: "1px solid hsl(0 0% 12%)",
+                color: "hsl(0 0% 80%)",
+                background: "hsl(0 0% 4%)",
+                fontFamily: "'Inter', sans-serif",
+              }}
+            >
+              All 40+ repos →
+            </span>
+          </a>
+        </motion.div>
+
+        {/* Category Tabs */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="flex flex-wrap gap-2 mb-10"
+        >
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className="text-xs px-4 py-2 rounded-full transition-all duration-200"
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                background:
+                  activeCategory === cat
+                    ? "linear-gradient(90deg, #89AACC 0%, #4E85BF 100%)"
+                    : "rgba(255,255,255,0.04)",
+                color: activeCategory === cat ? "white" : "hsl(0 0% 55%)",
+                border:
+                  activeCategory === cat
+                    ? "1px solid transparent"
+                    : "1px solid hsl(0 0% 12%)",
+                transform: activeCategory === cat ? "scale(1.02)" : "scale(1)",
+              }}
+            >
+              {cat}
+            </button>
+          ))}
+        </motion.div>
+
+        {/* Project Grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory}
+            className="grid grid-cols-1 md:grid-cols-12 gap-5"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {filtered.map((project, idx) => {
+              const span =
+                filtered.length === 1 ? 12 : idx % 3 === 0 ? 7 : 5;
+              const isWide = span === 7 || filtered.length <= 2;
+
+              return (
+                <motion.div
+                  key={project.id}
+                  custom={idx}
+                  variants={cardVariants}
+                  initial="hidden"
+                  animate="visible"
+                  className="group relative rounded-3xl overflow-hidden cursor-pointer"
+                  style={{
+                    gridColumn:
+                      filtered.length <= 2 ? "span 6" : `span ${span}`,
+                    background:
+                      (project as any).gradientBg ??
+                      (project.image ? "hsl(0 0% 7%)" : "linear-gradient(135deg, #0f1923 0%, #1a2a3a 40%, #0d1b2a 100%)"),
+                    border: "1px solid hsl(0 0% 11%)",
+                    aspectRatio: isWide ? "16/10" : "4/3",
+                  }}
+                  onMouseEnter={() => setHovered(project.id)}
+                  onMouseLeave={() => setHovered(null)}
+                  onClick={() => window.open(project.link, "_blank")}
+                >
+                  {/* Image or gradient placeholder */}
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    /* No-image placeholder with subtle grid */
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, #0f1923 0%, #1a2a3a 50%, #0b1520 100%)",
+                      }}
+                    >
+                      <div
+                        className="absolute inset-0 opacity-10"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(rgba(137,170,204,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(137,170,204,0.3) 1px, transparent 1px)",
+                          backgroundSize: "40px 40px",
+                        }}
+                      />
+                      {/* Center icon */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span
+                          className="text-4xl md:text-5xl font-display italic opacity-20"
+                          style={{
+                            fontFamily: "'Instrument Serif', serif",
+                            color: "#89AACC",
+                          }}
+                        >
+                          {project.title}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Halftone */}
+                  <div
+                    className="absolute inset-0 opacity-[0.15] mix-blend-multiply pointer-events-none"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle, #000 1px, transparent 1px)",
+                      backgroundSize: "4px 4px",
+                    }}
+                  />
+
+                  {/* Hover overlay */}
+                  <div
+                    className="absolute inset-0 transition-opacity duration-300 backdrop-blur-[2px]"
+                    style={{
+                      background: "rgba(8,8,8,0.72)",
+                      opacity: hovered === project.id ? 1 : 0,
+                    }}
+                  />
+
+                  {/* Bottom gradient */}
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(8,8,8,0.97) 0%, transparent 100%)",
+                    }}
+                  />
+
+                  {/* Year badge */}
+                  <div className="absolute top-4 left-4">
+                    <span
+                      className="text-[10px] px-2.5 py-1 rounded-full"
+                      style={{
+                        background: "rgba(255,255,255,0.08)",
+                        color: "hsl(0 0% 60%)",
+                        border: "1px solid rgba(255,255,255,0.08)",
+                        fontFamily: "'Inter', sans-serif",
+                      }}
+                    >
+                      {project.year}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                    <div className="flex items-end justify-between">
+                      <div>
+                        <span
+                          className="text-[10px] uppercase tracking-[0.2em] mb-1 block"
+                          style={{
+                            color: "hsl(0 0% 50%)",
+                            fontFamily: "'Inter', sans-serif",
+                          }}
+                        >
+                          {project.number} — {project.subtitle}
+                        </span>
+                        <h3
+                          className="text-xl md:text-2xl"
+                          style={{
+                            fontFamily: "'Instrument Serif', serif",
+                            fontStyle: "italic",
+                            color: "hsl(0 0% 96%)",
+                          }}
+                        >
+                          {project.title}
+                        </h3>
+                      </div>
+
+                      {/* Details pill on hover */}
+                      <Link
+                        href={`/projects/${project.id}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="relative rounded-full overflow-hidden flex-shrink-0"
+                        style={{
+                          opacity: hovered === project.id ? 1 : 0,
+                          transform:
+                            hovered === project.id
+                              ? "translateX(0)"
+                              : "translateX(20px)",
+                          transition: "all 0.3s ease",
+                        }}
+                      >
+                        <span
+                          className="absolute -inset-[2px] rounded-full"
+                          style={{
+                            background:
+                              "linear-gradient(90deg, #89AACC 0%, #4E85BF 100%)",
+                          }}
+                        />
+                        <span
+                          className="relative px-4 py-1.5 rounded-full text-xs font-medium inline-block"
+                          style={{
+                            background: "hsl(0 0% 96%)",
+                            color: "hsl(0 0% 4%)",
+                            fontFamily: "'Inter', sans-serif",
+                          }}
+                        >
+                          Details ↗
+                        </span>
+                      </Link>
+                    </div>
+
+                    {/* Tech tags on hover */}
+                    <div
+                      className="flex flex-wrap gap-1.5 mt-3"
+                      style={{
+                        opacity: hovered === project.id ? 1 : 0,
+                        transform:
+                          hovered === project.id
+                            ? "translateY(0)"
+                            : "translateY(8px)",
+                        transition: "all 0.3s ease",
+                      }}
+                    >
+                      {project.tech.slice(0, 4).map((t) => (
+                        <span
+                          key={t}
+                          className="text-[10px] px-2 py-0.5 rounded-full"
+                          style={{
+                            background: "rgba(255,255,255,0.07)",
+                            color: "hsl(0 0% 75%)",
+                            border: "1px solid rgba(255,255,255,0.08)",
+                            fontFamily: "'Inter', sans-serif",
+                          }}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                      {project.categories.map((cat) => (
+                        <span
+                          key={cat}
+                          className="text-[10px] px-2 py-0.5 rounded-full"
+                          style={{
+                            background: "rgba(137,170,204,0.1)",
+                            color: "#89AACC",
+                            border: "1px solid rgba(137,170,204,0.15)",
+                            fontFamily: "'Inter', sans-serif",
+                          }}
+                        >
+                          {cat}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
