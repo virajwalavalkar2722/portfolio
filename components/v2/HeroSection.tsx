@@ -74,14 +74,9 @@ export default function HeroSection() {
           muted
           loop
           playsInline
-          className="absolute left-1/2 object-cover w-full"
+          className="absolute left-0 top-0 object-cover w-full h-full"
           style={{
             opacity: 0.45,
-            top: "40%",
-            transform: "translate(-50%, -40%)",
-            minWidth: "100%",
-            minHeight: "70%",
-            height: "auto",
           }}
         />
         <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.45)" }} />

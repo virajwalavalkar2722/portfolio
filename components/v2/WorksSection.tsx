@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type Category = "All" | "Web App" | "Mobile" | "AI / ML" | "Blockchain";
 
@@ -23,7 +24,7 @@ const PROJECTS = [
     id: "aeromen",
     number: "02",
     title: "Aeromen Clothing",
-    subtitle: "Live E-commerce Platform",
+    subtitle: "Live Ecommerce Platform",
     tech: ["Next.js", "Node.js", "AWS S3", "DynamoDB", "CDN"],
     image: "/images/projects/10.png",
     link: "https://www.aeromenclothing.com/",
@@ -70,7 +71,7 @@ const PROJECTS = [
   {
     id: "evalez",
     number: "06",
-    title: "EVAL-EZ",
+    title: "EVAL EZ",
     subtitle: "Education Assignment Platform",
     tech: ["Next.js", "Drizzle ORM", "PostgreSQL", "NextAuth"],
     image: "/images/projects/11.png",
@@ -107,7 +108,7 @@ const PROJECTS = [
     id: "polyzon",
     number: "09",
     title: "Polyzon",
-    subtitle: "Blockchain E-commerce",
+    subtitle: "Blockchain Ecommerce",
     tech: ["Next.js", "Polygon", "Web3.js"],
     image: "/images/projects/2.png",
     link: "https://polyzon.vercel.app/",
@@ -154,6 +155,7 @@ const cardVariants = {
 };
 
 export default function WorksSection() {
+  const router = useRouter();
   const [hovered, setHovered] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category>("All");
 
@@ -196,7 +198,7 @@ export default function WorksSection() {
               className="mt-3 text-sm"
               style={{ color: "hsl(0 0% 50%)", fontFamily: "'Inter', sans-serif" }}
             >
-              {filtered.length} project{filtered.length !== 1 ? "s" : ""} — web, mobile, AI and blockchain.
+              Web, mobile, AI and blockchain.
             </p>
           </div>
 
@@ -263,9 +265,16 @@ export default function WorksSection() {
             transition={{ duration: 0.3 }}
           >
             {filtered.map((project, idx) => {
-              const span =
-                filtered.length === 1 ? 12 : idx % 3 === 0 ? 7 : 5;
-              const isWide = span === 7 || filtered.length <= 2;
+              const spanClass =
+                filtered.length === 1
+                  ? "md:col-span-12"
+                  : filtered.length <= 2
+                  ? "md:col-span-6"
+                  : idx % 3 === 0
+                  ? "md:col-span-7"
+                  : "md:col-span-5";
+
+              const isWide = spanClass === "md:col-span-7" || filtered.length <= 2;
 
               return (
                 <motion.div
@@ -274,19 +283,25 @@ export default function WorksSection() {
                   variants={cardVariants}
                   initial="hidden"
                   animate="visible"
-                  className="group relative rounded-3xl overflow-hidden cursor-pointer"
+                  className={`group relative rounded-3xl overflow-hidden cursor-pointer col-span-1 ${spanClass} h-[400px] md:h-auto aspect-auto md:aspect-[var(--desktop-aspect)]`}
                   style={{
-                    gridColumn:
-                      filtered.length <= 2 ? "span 6" : `span ${span}`,
                     background:
                       (project as any).gradientBg ??
                       (project.image ? "hsl(0 0% 7%)" : "linear-gradient(135deg, #0f1923 0%, #1a2a3a 40%, #0d1b2a 100%)"),
                     border: "1px solid hsl(0 0% 11%)",
-                    aspectRatio: isWide ? "16/10" : "4/3",
-                  }}
+                    "--desktop-aspect": isWide ? "16/10" : "4/3",
+                  } as React.CSSProperties}
                   onMouseEnter={() => setHovered(project.id)}
                   onMouseLeave={() => setHovered(null)}
-                  onClick={() => window.open(project.link, "_blank")}
+                  onClick={() => {
+                    if (window.innerWidth < 768) {
+                      // On mobile, tap toggles the details/tech view instead of immediate redirect
+                      setHovered(hovered === project.id ? null : project.id);
+                    } else {
+                      // On desktop, clicking anywhere routes to details
+                      router.push(`/projects/${project.id}`);
+                    }
+                  }}
                 >
                   {/* Image or gradient placeholder */}
                   {project.image ? (
@@ -372,7 +387,7 @@ export default function WorksSection() {
 
                   {/* Content */}
                   <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                    <div className="flex items-end justify-between">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-0">
                       <div>
                         <span
                           className="text-[10px] uppercase tracking-[0.2em] mb-1 block"
@@ -381,7 +396,7 @@ export default function WorksSection() {
                             fontFamily: "'Inter', sans-serif",
                           }}
                         >
-                          {project.number} — {project.subtitle}
+                          {project.subtitle}
                         </span>
                         <h3
                           className="text-xl md:text-2xl"
@@ -395,38 +410,73 @@ export default function WorksSection() {
                         </h3>
                       </div>
 
-                      {/* Details pill on hover */}
-                      <Link
-                        href={`/projects/${project.id}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="relative rounded-full overflow-hidden flex-shrink-0"
-                        style={{
-                          opacity: hovered === project.id ? 1 : 0,
-                          transform:
-                            hovered === project.id
-                              ? "translateX(0)"
-                              : "translateX(20px)",
-                          transition: "all 0.3s ease",
-                        }}
-                      >
-                        <span
-                          className="absolute -inset-[2px] rounded-full"
+                      {/* Details & Live pills on hover */}
+                      <div className="flex items-center gap-2">
+                        <Link
+                          href={`/projects/${project.id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="relative rounded-full overflow-hidden flex-shrink-0"
                           style={{
-                            background:
-                              "linear-gradient(90deg, #89AACC 0%, #4E85BF 100%)",
-                          }}
-                        />
-                        <span
-                          className="relative px-4 py-1.5 rounded-full text-xs font-medium inline-block"
-                          style={{
-                            background: "hsl(0 0% 96%)",
-                            color: "hsl(0 0% 4%)",
-                            fontFamily: "'Inter', sans-serif",
+                            opacity: hovered === project.id ? 1 : 0,
+                            transform:
+                              hovered === project.id
+                                ? "translateX(0)"
+                                : "translateX(10px)",
+                            transition: "all 0.3s ease",
                           }}
                         >
-                          Details ↗
-                        </span>
-                      </Link>
+                          <span
+                            className="absolute -inset-[2px] rounded-full"
+                            style={{
+                              background:
+                                "linear-gradient(90deg, #89AACC 0%, #4E85BF 100%)",
+                            }}
+                          />
+                          <span
+                            className="relative px-4 py-1.5 rounded-full text-xs font-medium inline-block"
+                            style={{
+                              background: "hsl(0 0% 96%)",
+                              color: "hsl(0 0% 4%)",
+                              fontFamily: "'Inter', sans-serif",
+                            }}
+                          >
+                            Details ↗
+                          </span>
+                        </Link>
+                        
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="relative rounded-full overflow-hidden flex-shrink-0"
+                          style={{
+                            opacity: hovered === project.id ? 1 : 0,
+                            transform:
+                              hovered === project.id
+                                ? "translateX(0)"
+                                : "translateX(20px)",
+                            transition: "all 0.3s ease 0.05s", // slight stagger
+                          }}
+                        >
+                          <span
+                            className="absolute inset-0 rounded-full"
+                            style={{
+                              border: "1px solid rgba(255,255,255,0.2)",
+                            }}
+                          />
+                          <span
+                            className="relative px-4 py-1.5 rounded-full text-xs font-medium inline-block transition-colors hover:bg-white/10"
+                            style={{
+                              background: "transparent",
+                              color: "hsl(0 0% 96%)",
+                              fontFamily: "'Inter', sans-serif",
+                            }}
+                          >
+                            Live ↗
+                          </span>
+                        </a>
+                      </div>
                     </div>
 
                     {/* Tech tags on hover */}
