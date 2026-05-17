@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import ProjectPageClient from "@/components/v2/ProjectPageClient";
 
 // All projects data — single source of truth
-export const PROJECTS_DATA = [
+const PROJECTS_DATA = [
   {
     id: "nyaymitra",
     number: "01",
