@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#89AACC"/>
+      <stop offset="100%" stop-color="#4E85BF"/>
+    </linearGradient>
+  </defs>
+  <!-- Gradient ring (outermost circle) -->
+  <circle cx="16" cy="16" r="16" fill="url(#ring)"/>
+  <!-- Dark inner circle with 1.5px inset -->
+  <circle cx="16" cy="16" r="14.5" fill="#0a0a0a"/>
+  <!-- VW initials — italic serif -->
+  <text
+    x="16"
+    y="20.5"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-size="12"
+    font-weight="400"
+    fill="#f5f5f5"
+    letter-spacing="-0.5"
+  >VW</text>
+</svg>

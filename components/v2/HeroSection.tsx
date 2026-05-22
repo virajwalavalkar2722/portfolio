@@ -100,7 +100,7 @@ export default function HeroSection() {
           className="text-xs uppercase tracking-[0.35em] mb-6"
           style={{ color: "hsl(0 0% 50%)", fontFamily: "'Inter', sans-serif" }}
         >
-          Final Year Computer Engineering Student 
+          Computer Engineering Graduate
         </p>
 
         {/* Name */}
