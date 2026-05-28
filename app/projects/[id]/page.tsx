@@ -247,8 +247,8 @@ const PROJECTS_DATA = [
     category: "Mobile",
     link: "https://github.com/Viraj2722/skyscan",
     liveLink: "",
-    heroImage: "/images/projects/14.jpg",
-    images: ["/images/projects/14.jpg"],
+    heroImage: "",
+    images: [],
     tech: ["Flutter", "Dart", "FastAPI", "Next.js", "Supabase", "Tailwind CSS"],
     overview:
       "SkyScan is a cross platform mobile application using computer vision to detect and classify outdoor billboards from photos. Users earn points for verified submissions creating a gamified civic dataset.",
@@ -292,6 +292,12 @@ const PROJECTS_DATA = [
   },
 ];
 
+const BASE_URL = "https://virajwalavalkar.dev";
+
+function truncate(str: string, max: number) {
+  return str.length > max ? str.slice(0, max - 1) + "…" : str;
+}
+
 export async function generateStaticParams() {
   return PROJECTS_DATA.map((p) => ({ id: p.id }));
 }
@@ -299,14 +305,62 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const project = PROJECTS_DATA.find((p) => p.id === params.id);
   if (!project) return { title: "Project Not Found" };
+
+  const shortDesc = truncate(project.overview, 160);
+  const ogImage = project.heroImage
+    ? `${BASE_URL}${project.heroImage}`
+    : `${BASE_URL}/og-image.png`;
+  const canonicalUrl = `${BASE_URL}/projects/${project.id}`;
+
   return {
-    title: `${project.title} — Viraj Walavalkar`,
-    description: project.overview,
+    title: `${project.title} — ${project.subtitle}`,
+    description: shortDesc,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      type: "website",
+      url: canonicalUrl,
+      title: `${project.title} | Viraj Walavalkar`,
+      description: shortDesc,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${project.title} project screenshot` }],
+      siteName: "Viraj Walavalkar Portfolio",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | Viraj Walavalkar`,
+      description: shortDesc,
+      images: [ogImage],
+      creator: "@WalavalkarViraj",
+    },
   };
 }
 
 export default function ProjectPage({ params }: { params: { id: string } }) {
   const project = PROJECTS_DATA.find((p) => p.id === params.id);
   if (!project) notFound();
-  return <ProjectPageClient project={project} />;
+
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: project.title,
+    description: project.overview,
+    applicationCategory: "WebApplication",
+    author: {
+      "@type": "Person",
+      name: "Viraj Walavalkar",
+      url: BASE_URL,
+    },
+    url: project.liveLink || project.link,
+    datePublished: project.year,
+    ...(project.heroImage && { image: `${BASE_URL}${project.heroImage}` }),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
+      <ProjectPageClient project={project} />
+    </>
+  );
 }

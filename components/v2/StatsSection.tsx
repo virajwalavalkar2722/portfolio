@@ -88,6 +88,7 @@ export default function StatsSection() {
 
   return (
     <section
+      aria-label="Professional statistics"
       className="py-16 md:py-24"
       style={{ background: "hsl(0 0% 4%)", borderTop: "1px solid hsl(0 0% 12%)" }}
     >

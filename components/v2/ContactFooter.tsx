@@ -11,7 +11,7 @@ const HLS_SRC =
 const MARQUEE_PHRASES = [
   "BUILDING THE FUTURE",
   "SHIPPING AT SCALE",
-  "SOLVING REAL PROBLEMS",
+  "SOLVING REAL WORLD PROBLEMS",
   "CLEAN CODE. REAL IMPACT",
 ];
 const REPEAT = 3;
@@ -399,7 +399,7 @@ export default function ContactFooter() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
+                  aria-label={`Visit Viraj Walavalkar on ${label}`}
                   style={{ color: "hsl(0 0% 40%)", transition: "color 0.2s ease" }}
                   onMouseEnter={(e) =>
                     ((e.currentTarget as HTMLElement).style.color = "hsl(0 0% 96%)")

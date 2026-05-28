@@ -82,12 +82,37 @@ export default function ProjectPageClient({ project }: { project: ProjectData })
 
       {/* Hero Image */}
       <div className="relative h-[50vh] md:h-[60vh] overflow-hidden mt-[57px]">
-        <img
-          src={project.heroImage}
-          alt={project.title}
-          className="w-full h-full object-cover"
-          style={{ filter: "brightness(0.55)" }}
-        />
+        {project.heroImage ? (
+          <img
+            src={project.heroImage}
+            alt={project.title}
+            className="w-full h-full object-cover"
+            style={{ filter: "brightness(0.55)" }}
+          />
+        ) : (
+          /* Gradient placeholder — same style as homepage card */
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(135deg, #0f1923 0%, #1a2a3a 50%, #0b1520 100%)" }}
+          >
+            <div
+              className="absolute inset-0 opacity-10"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(137,170,204,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(137,170,204,0.3) 1px, transparent 1px)",
+                backgroundSize: "40px 40px",
+              }}
+            />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span
+                className="text-6xl md:text-8xl font-display italic opacity-10"
+                style={{ fontFamily: "'Instrument Serif', serif", color: "#89AACC" }}
+              >
+                {project.title}
+              </span>
+            </div>
+          </div>
+        )}
         <div
           className="absolute inset-0"
           style={{ background: "linear-gradient(to top, hsl(0 0% 4%) 0%, transparent 60%)" }}

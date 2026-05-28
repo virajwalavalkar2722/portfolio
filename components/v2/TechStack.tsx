@@ -25,11 +25,11 @@ const TECH_ROW_2 = [
   { name: "Firebase",    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" },
   { name: "Git",         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
   { name: "Dart",        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dart/dart-original.svg" },
-  { name: "Rust",        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg" },
-  { name: "Solana",      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/solidity/solidity-original.svg" },
+  { name: "Rust",        icon: "https://cdn.simpleicons.org/rust/CE422B" },
+  { name: "Solana",      icon: "https://cdn.simpleicons.org/solana/9945FF" },
   { name: "Supabase",    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" },
   { name: "Postman",     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" },
-  { name: "GitHub",      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" },
+  { name: "GitHub",      icon: "https://cdn.simpleicons.org/github/ffffff" },
 ];
 
 function TechChip({ name, icon }: { name: string; icon: string }) {
@@ -48,7 +48,6 @@ function TechChip({ name, icon }: { name: string; icon: string }) {
         width={20}
         height={20}
         className="w-5 h-5 object-contain"
-        style={{ filter: "brightness(0.9)" }}
         onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
       />
       <span
@@ -79,6 +78,8 @@ function MarqueeRow({ items, direction }: { items: typeof TECH_ROW_1; direction:
 export default function TechStack() {
   return (
     <section
+      id="tech-stack"
+      aria-label="Technology stack and tools"
       className="relative py-14 md:py-20 overflow-hidden"
       style={{ background: "hsl(0 0% 4%)" }}
     >
