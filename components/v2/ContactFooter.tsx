@@ -5,9 +5,6 @@ import { motion } from "framer-motion";
 import { Send, Github, Linkedin, Twitter, Instagram, Mail } from "lucide-react";
 import { gsap } from "gsap";
 
-const HLS_SRC =
-  "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
-
 const MARQUEE_PHRASES = [
   "BUILDING THE FUTURE",
   "SHIPPING AT SCALE",
@@ -25,30 +22,10 @@ const SOCIAL = [
 ];
 
 export default function ContactFooter() {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState<{ ok?: boolean; msg?: string }>({});
   const [sending, setSending] = useState(false);
-
-  // HLS video setup
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const setup = async () => {
-      const Hls = (await import("hls.js")).default;
-      if (Hls.isSupported()) {
-        const hls = new Hls({ startLevel: -1 });
-        hls.loadSource(HLS_SRC);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = HLS_SRC;
-        video.play().catch(() => {});
-      }
-    };
-    setup();
-  }, []);
 
   // GSAP marquee
   useEffect(() => {
@@ -109,18 +86,12 @@ export default function ContactFooter() {
         className="relative overflow-hidden pt-16 md:pt-24 pb-0"
         style={{ background: "hsl(0 0% 4%)" }}
       >
-        {/* Background video (flipped) */}
+        {/* Animated background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute top-1/2 left-1/2 min-w-full min-h-full object-cover -translate-x-1/2 -translate-y-1/2"
-            style={{ transform: "translate(-50%, -50%) scaleY(-1)", opacity: 0.25 }}
-          />
-          <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.65)" }} />
+          <div className="hero-ambient-background absolute inset-0">
+            <span className="hero-ambient-orb hero-ambient-orb-one" />
+            <span className="hero-ambient-orb hero-ambient-orb-two" />
+          </div>
           <div
             className="absolute inset-0"
             style={{

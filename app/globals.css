@@ -83,6 +83,121 @@ html {
 }
 
 /* Scroll indicator animation */
+.hero-ambient-background {
+  isolation: isolate;
+}
+
+.hero-ambient-orb {
+  position: absolute;
+  width: min(70vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(80px);
+  will-change: transform;
+}
+
+.hero-ambient-orb-one {
+  top: -38%;
+  left: -12%;
+  background: radial-gradient(circle, rgba(78, 133, 191, 0.42), transparent 68%);
+  animation: hero-ambient-orb-one 13s ease-in-out infinite alternate;
+}
+
+.hero-ambient-orb-two {
+  right: -15%;
+  bottom: -60%;
+  background: radial-gradient(circle, rgba(137, 170, 204, 0.36), transparent 68%);
+  animation: hero-ambient-orb-two 17s ease-in-out infinite alternate;
+}
+
+.hero-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 920px);
+  height: min(42vw, 500px);
+  min-height: 230px;
+  border: 1px solid rgba(137, 170, 204, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 36px rgba(78, 133, 191, 0.06), inset 0 0 36px rgba(78, 133, 191, 0.035);
+  translate: -50% -50%;
+}
+
+.hero-orbit-one {
+  rotate: -18deg;
+  animation: hero-orbit-one 56s linear infinite;
+}
+
+.hero-orbit-two {
+  width: min(62vw, 740px);
+  height: min(32vw, 380px);
+  min-height: 180px;
+  border-color: rgba(137, 170, 204, 0.08);
+  rotate: 24deg;
+  animation: hero-orbit-two 42s linear infinite;
+}
+
+.hero-orbit::after {
+  position: absolute;
+  top: 12%;
+  left: 16%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b7d9f5;
+  box-shadow: 0 0 10px 3px rgba(137, 170, 204, 0.65);
+  content: "";
+}
+
+.hero-orbit-two::after {
+  top: auto;
+  right: 12%;
+  bottom: 17%;
+  left: auto;
+  width: 5px;
+  height: 5px;
+  background: #89aacc;
+  box-shadow: 0 0 9px 3px rgba(78, 133, 191, 0.7);
+}
+
+.hero-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d3e8fa;
+  box-shadow: 0 0 10px 2px rgba(137, 170, 204, 0.6);
+  animation: hero-star-twinkle 3s ease-in-out infinite alternate;
+}
+
+.hero-star-one { top: 27%; left: 18%; }
+.hero-star-two { top: 34%; right: 21%; animation-delay: -1.2s; }
+.hero-star-three { bottom: 29%; left: 27%; animation-delay: -2.1s; }
+.hero-star-four { right: 30%; bottom: 24%; animation-delay: -0.7s; }
+
+@keyframes hero-ambient-orb-one {
+  from { transform: translate3d(0, 0, 0) scale(0.85); }
+  to { transform: translate3d(24%, 24%, 0) scale(1.1); }
+}
+
+@keyframes hero-ambient-orb-two {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to { transform: translate3d(-28%, -22%, 0) scale(0.85); }
+}
+
+@keyframes hero-orbit-one {
+  to { rotate: 342deg; }
+}
+
+@keyframes hero-orbit-two {
+  to { rotate: -336deg; }
+}
+
+@keyframes hero-star-twinkle {
+  from { opacity: 0.25; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1.4); }
+}
+
 @keyframes v2-scroll-down {
   0% { transform: translateY(-100%); opacity: 0; }
   20% { opacity: 1; }
@@ -91,6 +206,14 @@ html {
 }
 .animate-v2-scroll-down {
   animation: v2-scroll-down 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient-orb,
+  .hero-orbit,
+  .hero-star {
+    animation: none;
+  }
 }
 
 /* Role word fade-in */

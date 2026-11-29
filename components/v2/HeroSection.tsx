@@ -4,32 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 
 const ROLES = ["Software Developer", "Full Stack Developer", "Open Source Dev", "Cloud Builder"];
-const HLS_SRC = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
 
 export default function HeroSection() {
   const nameRef = useRef<HTMLHeadingElement>(null);
   const blurRefs = useRef<HTMLElement[]>([]);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [roleIndex, setRoleIndex] = useState(0);
-
-  // HLS video setup
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const setupVideo = async () => {
-      const Hls = (await import("hls.js")).default;
-      if (Hls.isSupported()) {
-        const hls = new Hls({ startLevel: -1 });
-        hls.loadSource(HLS_SRC);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = HLS_SRC;
-        video.play().catch(() => {});
-      }
-    };
-    setupVideo();
-  }, []);
 
   // Role cycling
   useEffect(() => {
@@ -66,21 +45,17 @@ export default function HeroSection() {
 
   return (
     <section id="hero" className="relative h-screen flex flex-col overflow-hidden" style={{ background: "hsl(0 0% 4%)" }}>
-      {/* Background HLS Video — pushed lower */}
-      <div className="absolute inset-0 overflow-hidden">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute left-0 top-0 w-full h-full object-cover"
-          style={{
-            opacity: 0.45,
-            objectPosition: "center 35%",
-          }}
-        />
-        <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.45)" }} />
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="hero-ambient-background absolute inset-0">
+          <span className="hero-ambient-orb hero-ambient-orb-one" />
+          <span className="hero-ambient-orb hero-ambient-orb-two" />
+          <span className="hero-orbit hero-orbit-one" />
+          <span className="hero-orbit hero-orbit-two" />
+          <span className="hero-star hero-star-one" />
+          <span className="hero-star hero-star-two" />
+          <span className="hero-star hero-star-three" />
+          <span className="hero-star hero-star-four" />
+        </div>
         {/* Top fade */}
         <div
           className="absolute top-0 left-0 right-0 h-40 pointer-events-none"
@@ -135,7 +110,7 @@ export default function HeroSection() {
           className="text-sm md:text-base max-w-[520px] mb-12"
           style={{ color: "hsl(0 0% 48%)", fontFamily: "'Inter', sans-serif", lineHeight: 1.75 }}
         >
-          Proficient in React, Next.js and Node.js with AWS cloud integration. Built and shipped real-world products
+          Proficient in Java, React.js, Next.js and Node.js with AWS cloud integration. Built and shipped real-world products
           including a live e-commerce platform serving actual customers.
         </p>
 
