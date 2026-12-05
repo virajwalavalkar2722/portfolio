@@ -5,7 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-type Category = "All" | "Web App" | "Mobile" | "AI / ML" | "Blockchain";
+type Category = "All" | "Web App" | "Backend" | "Mobile" | "AI / ML" | "Blockchain";
 
 const PROJECTS = [
   {
@@ -21,8 +21,20 @@ const PROJECTS = [
     year: "2025",
   },
   {
-    id: "aeromen",
+    id: "flowforge",
     number: "02",
+    title: "FlowForge",
+    subtitle: "Workflow Orchestration Engine",
+    tech: ["Java 21", "Spring Boot 4", "PostgreSQL", "Next.js"],
+    image: "/images/projects/flowforge.svg",
+    link: "https://github.com/Viraj2722/FlowForge",
+    categories: ["Backend", "Web App"] as Category[],
+    span: 5,
+    year: "2026",
+  },
+  {
+    id: "aeromen",
+    number: "03",
     title: "Aeromen Clothing",
     subtitle: "Live Ecommerce Platform",
     tech: ["Next.js", "Node.js", "AWS S3", "DynamoDB", "CDN"],
@@ -33,8 +45,20 @@ const PROJECTS = [
     year: "2025",
   },
   {
+    id: "reimburseflow",
+    number: "04",
+    title: "ReimburseFlow",
+    subtitle: "Expense Approval Workflow",
+    tech: ["Next.js 16", "Supabase", "TypeScript", "OCR"],
+    image: "/images/projects/reimburseflow.svg",
+    link: "https://github.com/Viraj2722/ReimburseFlow",
+    categories: ["Web App"] as Category[],
+    span: 5,
+    year: "2026",
+  },
+  {
     id: "pulp",
-    number: "03",
+    number: "05",
     title: "PULP",
     subtitle: "Code and Text Sharing",
     tech: ["Next.js", "Golang", "Redis", "TypeScript"],
@@ -46,7 +70,7 @@ const PROJECTS = [
   },
   {
     id: "aegisapi",
-    number: "04",
+    number: "06",
     title: "AegisAPI",
     subtitle: "AI API Security Platform",
     tech: ["Python", "Machine Learning", "Isolation Forest", "Graph Analysis"],
@@ -57,8 +81,20 @@ const PROJECTS = [
     year: "2025",
   },
   {
+    id: "aksharaya",
+    number: "07",
+    title: "Aksharaya",
+    subtitle: "Headless CMS Website",
+    tech: ["Next.js 16", "WordPress API", "TypeScript", "Framer Motion"],
+    image: "/images/projects/aksharaya.svg",
+    link: "https://aksharaya-phi.vercel.app",
+    categories: ["Web App"] as Category[],
+    span: 5,
+    year: "2026",
+  },
+  {
     id: "erp",
-    number: "05",
+    number: "08",
     title: "ERP System",
     subtitle: "Enterprise Management Platform",
     tech: ["Java", "JSP", "Servlets", "MySQL"],
@@ -70,7 +106,7 @@ const PROJECTS = [
   },
   {
     id: "evalez",
-    number: "06",
+    number: "09",
     title: "EVAL EZ",
     subtitle: "Education Assignment Platform",
     tech: ["Next.js", "Drizzle ORM", "PostgreSQL", "NextAuth"],
@@ -81,8 +117,68 @@ const PROJECTS = [
     year: "2025",
   },
   {
+    id: "finance-api",
+    number: "10",
+    title: "Finance Dashboard API",
+    subtitle: "Role Based Analytics API",
+    tech: ["Fastify", "Prisma", "PostgreSQL", "Zod"],
+    image: "/images/projects/finance-api.svg",
+    link: "https://github.com/Viraj2722/finance-dashboard-api",
+    categories: ["Backend"] as Category[],
+    span: 5,
+    year: "2026",
+  },
+  {
+    id: "weather-chat",
+    number: "11",
+    title: "Weather Chat",
+    subtitle: "Streaming AI Chat Interface",
+    tech: ["Next.js 14", "TypeScript", "Streaming", "Tailwind CSS"],
+    image: "/images/projects/weather-chat.svg",
+    link: "https://weather-chat-app-nu.vercel.app",
+    categories: ["Web App", "AI / ML"] as Category[],
+    span: 5,
+    year: "2026",
+  },
+  {
+    id: "gig-tasks",
+    number: "12",
+    title: "Gig Task Manager",
+    subtitle: "Flutter Task Management App",
+    tech: ["Flutter", "Firebase", "BLoC", "Firestore"],
+    image: "/images/projects/gig-tasks.svg",
+    link: "https://github.com/Viraj2722/gig_task_manager-app",
+    categories: ["Mobile"] as Category[],
+    span: 5,
+    year: "2026",
+  },
+  {
+    id: "faq-ir",
+    number: "13",
+    title: "FAQ Retrieval Engine",
+    subtitle: "Information Retrieval System",
+    tech: ["Python", "TF-IDF", "NLTK", "Streamlit"],
+    image: "/images/projects/faq-ir.svg",
+    link: "https://github.com/Viraj2722/IR_mini_project",
+    categories: ["AI / ML"] as Category[],
+    span: 5,
+    year: "2025",
+  },
+  {
+    id: "cancer-ml",
+    number: "14",
+    title: "Diagnosis ML App",
+    subtitle: "Breast Cancer Prediction App",
+    tech: ["Python", "scikit-learn", "Streamlit", "pandas"],
+    image: "/images/projects/cancer-ml.svg",
+    link: "https://github.com/Viraj2722/ML_mini_project",
+    categories: ["AI / ML"] as Category[],
+    span: 5,
+    year: "2025",
+  },
+  {
     id: "eduweb",
-    number: "07",
+    number: "15",
     title: "EduWeb",
     subtitle: "Education Platform Website",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -94,7 +190,7 @@ const PROJECTS = [
   },
   {
     id: "grilli",
-    number: "08",
+    number: "16",
     title: "Grilli",
     subtitle: "Restaurant Landing Page",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -106,7 +202,7 @@ const PROJECTS = [
   },
   {
     id: "polyzon",
-    number: "09",
+    number: "17",
     title: "Polyzon",
     subtitle: "Blockchain Ecommerce",
     tech: ["Next.js", "Polygon", "Web3.js"],
@@ -118,7 +214,7 @@ const PROJECTS = [
   },
   {
     id: "skyscan",
-    number: "10",
+    number: "18",
     title: "SkyScan",
     subtitle: "Mobile Billboard Detection App",
     tech: ["Flutter", "FastAPI", "Next.js", "Supabase"],
@@ -131,7 +227,7 @@ const PROJECTS = [
   },
   {
     id: "solfit",
-    number: "11",
+    number: "19",
     title: "SolFit",
     subtitle: "Blockchain Fitness App",
     tech: ["React Native", "Rust", "Anchor", "Solana"],
@@ -143,7 +239,7 @@ const PROJECTS = [
   },
 ];
 
-const CATEGORIES: Category[] = ["All", "Web App", "Mobile", "AI / ML", "Blockchain"];
+const CATEGORIES: Category[] = ["All", "Web App", "Backend", "Mobile", "AI / ML", "Blockchain"];
 
 const cardVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -198,7 +294,7 @@ export default function WorksSection() {
               className="mt-3 text-sm"
               style={{ color: "hsl(0 0% 50%)", fontFamily: "'Inter', sans-serif" }}
             >
-              Web, mobile, AI and blockchain.
+              Web, backend, mobile, AI and blockchain.
             </p>
           </div>
 
